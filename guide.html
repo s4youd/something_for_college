@@ -324,9 +324,8 @@ body {
   <div class="gx-card gx-reveal"><h3><span class="ico">💡</span>ليه بالشكل ده؟</h3><ul><li>ليه كل التجهيز ده في main؟ عشان يحصل مرة واحدة بس قبل ما التطبيق يفتح. لو اتعمل جوه شاشة، كان هيحصل كل ما الشاشة تتبني من جديد، وده بطء وأخطاء.</li><li>ليه await لكل خطوة؟ عشان الترتيب مضمون: التهيئة، بعدين التسجيل، بعدين الفتح، بعدين التشغيل. أي خطوة قبل وقتها = crash.</li><li>ليه الـ Provider على قمة الشجرة؟ عشان الشاشات الخمسة كلها تشوف نفس النسخة من البيانات. نسخة واحدة، مصدر حقيقة واحد، مفيش تضارب.</li></ul></div>
   <div class="gx-card gx-reveal"><h3><span class="ico">🔗</span>مرتبط بإيه في المشروع؟</h3><ul><li>الصندوق اللي فتحناه هنا هو نفسه اللي ملك وصديق بيستخدموه في شاشة 3 و 4 (الـ ContactProvider).</li><li>الأدابتر اللي سجلناه هنا هو اللي سيد شرحه سطر سطر في شاشة 2.</li><li>أول شاشة بتظهر بعد runApp هي شاشة اسماعيل الرئيسية (شاشة 5)، لأنها المكتوبة في home.</li></ul></div>
   <div class="gx-quote gx-reveal">
-    <div class="gx-quote-tag">اقتباس ريك سانشيز</div>
+ 
     <p class="gx-quote-en" dir="ltr">&ldquo;Sometimes science is a lot more art than science, Morty. A lot of people don&#x27;t get that.&rdquo;</p>
-    <p class="gx-quote-ar">أحيانًا العلم بيبقى فن أكتر ما هو علم يا مورتي. ناس كتير مش بتفهم الحتة دي.</p>
   </div>
   <div class="gx-pager"><span></span><a class="gx-btn" href="#2">الشاشة اللي بعدها ←</a></div>
 </section>
@@ -383,9 +382,8 @@ body {
   <div class="gx-card gx-reveal"><h3><span class="ico">💡</span>ليه بالشكل ده؟</h3><ul><li>ليه كتبنا الأدابتر بإيدينا؟ لأن قواعد المشروع بتمنع مكتبات زيادة زي hive_generator، فكتبناه يدوي: 20 سطر بس وشغال تمام.</li><li>ليه كل الخانات String؟ عشان المطلوب بالظبط: اسم وتليفون وإيميل وعنوان. التليفون String مش int لأن أرقام التليفون ممكن تبدأ بصفر أو فيها +، والحسابات عليها مش مطلوبة.</li><li>ليه مفيش id لكل جهة اتصال؟ لأن Hive بيرقم السجلات تلقائي بالترتيب (index)، فمش محتاجين نضيف حاجة زيادة على المطلوب.</li></ul></div>
   <div class="gx-card gx-reveal"><h3><span class="ico">🔗</span>مرتبط بإيه في المشروع؟</h3><ul><li>الأدابتر ده بيتسجل مرة واحدة في main.dart، وده اللي مصطفى شرحه في شاشة 1.</li><li>ملك وصديق بيستخدموا الكلاس ده في كل عمليات الـ Provider (شاشات 3 و 4).</li><li>رقيه بتعمل Contact جديد من الفورم باستخدام نفس الكونستراكتور ده (شاشة 6).</li></ul></div>
   <div class="gx-quote gx-reveal">
-    <div class="gx-quote-tag">اقتباس ريك سانشيز</div>
+    
     <p class="gx-quote-en" dir="ltr">&ldquo;To live is to risk it all.&rdquo;</p>
-    <p class="gx-quote-ar">إنك تعيش، يعني تغامر بكل حاجة.</p>
   </div>
   <div class="gx-pager"><a class="gx-btn ghost" href="#1">← الشاشة اللي قبلها</a><a class="gx-btn" href="#3">الشاشة اللي بعدها ←</a></div>
 </section>
@@ -436,9 +434,7 @@ body {
   <div class="gx-card gx-reveal"><h3><span class="ico">💡</span>ليه بالشكل ده؟</h3><ul><li>ليه الشاشات متكلمش Hive على طول؟ عشان لو قاعدة البيانات اتغيرت يوم ما، بنعدل ملف واحد بس بدل ما ندور في 5 شاشات. فصل الواجهة عن البيانات هو أساس الشغل النضيف.</li><li>ليه بننده getContacts() بعد كل إضافة؟ عشان نقرا من المصدر الحقيقي نفسه. مستحيل الشاشة تعرض حاجة مش متخزنة فعلًا، وده بيمنع أي فرق بين اللي شايفه واللي محفوظ.</li><li>ليه _box private؟ عشان نمنع أي حد (حتى إحنا بالغلط) من التخزين المباشر من غير تحديث القايمة. كل الطرق تعدي من بوابة واحدة.</li></ul></div>
   <div class="gx-card gx-reveal"><h3><span class="ico">🔗</span>مرتبط بإيه في المشروع؟</h3><ul><li>الصندوق اللي بتقرا منه ملك اتفتح في شاشة مصطفى (شاشة 1) والكلاس اللي بتخزنه اتعمل في شاشة سيد (شاشة 2).</li><li>صديق بيكمل نفس الملف ده بعمليتي التعديل والحذف (شاشة 4).</li><li>اسماعيل بيعرض القايمة contacts دي بالظبط في الشاشة الرئيسية (شاشة 5)، ورقيه بتنده addContact من الفورم (شاشة 6).</li></ul></div>
   <div class="gx-quote gx-reveal">
-    <div class="gx-quote-tag">اقتباس ريك سانشيز</div>
     <p class="gx-quote-en" dir="ltr">&ldquo;And that&#x27;s the wayyyy the news goes!&rdquo;</p>
-    <p class="gx-quote-ar">وكده يا جدعان، دي كانت آخر الأخبار!</p>
   </div>
   <div class="gx-pager"><a class="gx-btn ghost" href="#2">← الشاشة اللي قبلها</a><a class="gx-btn" href="#4">الشاشة اللي بعدها ←</a></div>
 </section>
@@ -466,9 +462,7 @@ body {
   <div class="gx-card gx-reveal"><h3><span class="ico">💡</span>ليه بالشكل ده؟</h3><ul><li>ليه بنشتغل بالـ index مش بـ id؟ لأن Hive بيرقم السجلات تلقائي بالترتيب، والقايمة اللي بنعرضها بنفس الترتيب، فرقم العنصر في القايمة هو رقم خانته في الصندوق. بسيط ومباشر.</li><li>ليه await قبل التحديث؟ عشان متعملش تحديث للشاشة قبل ما العملية تخلص فعلًا في قاعدة البيانات. لو التخزين فشل، الشاشة متكدبش على المستخدم.</li><li>ليه مفيش تأكيد قبل الحذف؟ عشان التصميم المتفق عليه بسيط والدكتور طالب كده، وفي المشاريع الحقيقية ممكن تضيف دايالوج تأكيد بسطرين زيادة.</li></ul></div>
   <div class="gx-card gx-reveal"><h3><span class="ico">🔗</span>مرتبط بإيه في المشروع؟</h3><ul><li>الدالتين دول جزء من نفس ملف ملك (شاشة 3)، والقايمة اللي بتحدثوها هي اللي اسماعيل بيعرضها (شاشة 5).</li><li>روضه بتنده deleteContact من زرار الحذف الأحمر في شاشة التفاصيل (شاشة 7).</li><li>رقيه بتنده updateContact لما تكون في وضع التعديل (شاشة 6).</li></ul></div>
   <div class="gx-quote gx-reveal">
-    <div class="gx-quote-tag">اقتباس ريك سانشيز</div>
     <p class="gx-quote-en" dir="ltr">&ldquo;The answer is: don&#x27;t think about it.&rdquo;</p>
-    <p class="gx-quote-ar">الإجابة ببساطة: متفكرش فيها كتير.</p>
   </div>
   <div class="gx-pager"><a class="gx-btn ghost" href="#3">← الشاشة اللي قبلها</a><a class="gx-btn" href="#5">الشاشة اللي بعدها ←</a></div>
 </section>
@@ -568,9 +562,7 @@ body {
   <div class="gx-card gx-reveal"><h3><span class="ico">💡</span>ليه بالشكل ده؟</h3><ul><li>ليه watch هنا وread في زرار الحذف؟ watch للعرض (عايزين إعادة بناء مع كل تغيير)، read للأوامر (بننفذ عملية مرة واحدة، مش محتاجين نسمع التغييرات).</li><li>ليه StatelessWidget؟ عشان مفيش أي بيانات متغيرة محلية. أقل نوع ودجت ممكن، وده بيخلي الشاشة بسيطة وسريعة وسهلة الفهم.</li><li>ليه Card وListTile؟ عشان دي ودجتس جاهزة من Material بتديك ترتيب محترم (أيقونة، عنوان، سطر تحته، أزرار) من غير ما تبنيه بإيدك.</li></ul></div>
   <div class="gx-card gx-reveal"><h3><span class="ico">🔗</span>مرتبط بإيه في المشروع؟</h3><ul><li>القايمة المعروضة هنا هي contacts اللي ملك بتحافظ عليها (شاشة 3)، والحذف بيتم بدالة صديق (شاشة 4).</li><li>الضغط على أي كارت بيفتح شاشة روضه للتفاصيل (شاشة 7)، وزرار + بيفتح شاشة رقيه للإضافة (شاشة 6).</li><li>الشاشة دي هي home المكتوبة في main.dart اللي مصطفى شرحه (شاشة 1).</li></ul></div>
   <div class="gx-quote gx-reveal">
-    <div class="gx-quote-tag">اقتباس ريك سانشيز</div>
     <p class="gx-quote-en" dir="ltr">&ldquo;Wubba lubba dub dub!&rdquo;</p>
-    <p class="gx-quote-ar">وابا لابا داب داب!</p>
   </div>
   <div class="gx-pager"><a class="gx-btn ghost" href="#4">← الشاشة اللي قبلها</a><a class="gx-btn" href="#6">الشاشة اللي بعدها ←</a></div>
 </section>
@@ -718,9 +710,7 @@ body {
   <div class="gx-card gx-reveal"><h3><span class="ico">💡</span>ليه بالشكل ده؟</h3><ul><li>ليه شاشة واحدة للإضافة والتعديل؟ عشان الفورم واحد بالظبط في الحالتين. شاشتين منفصلتين كان هيبقى نسخ ولصق لنفس الكود، وأي تعديل هيتعمل مرتين.</li><li>ليه StatefulWidget؟ لأن الكنترولرز لازم تتعمل مرة وتعيش مع الشاشة وتتقفل معاها. Stateless ميعرفش يملك حاجة زي كده.</li><li>ليه بنعمل trim() لكل نص؟ عشان المسافات الفاضية من أول وآخر الكلام متهملش قاعدة البيانات بقيم شكلها وحش ومبتعملش معنى.</li></ul></div>
   <div class="gx-card gx-reveal"><h3><span class="ico">🔗</span>مرتبط بإيه في المشروع؟</h3><ul><li>الشاشة دي بتنده addContact بتاع ملك (شاشة 3) لو إضافة، وupdateContact بتاع صديق (شاشة 4) لو تعديل.</li><li>اسماعيل بيفتحها بزرار + من الرئيسية (شاشة 5)، وروضه بتوصلها بزرار Edit من التفاصيل (شاشة 7).</li><li>حسين شرح دالة saveContact نفسها والتحقق اللي جواها بالتفصيل (شاشة 8).</li></ul></div>
   <div class="gx-quote gx-reveal">
-    <div class="gx-quote-tag">اقتباس ريك سانشيز</div>
     <p class="gx-quote-en" dir="ltr">&ldquo;It&#x27;s a figure of speech, Morty! They&#x27;re bureaucrats! I don&#x27;t respect them.&rdquo;</p>
-    <p class="gx-quote-ar">ده تعبير مجازي يا مورتي! دول موظفين حكومة، أنا عمري ما بحترمهم.</p>
   </div>
   <div class="gx-pager"><a class="gx-btn ghost" href="#5">← الشاشة اللي قبلها</a><a class="gx-btn" href="#7">الشاشة اللي بعدها ←</a></div>
 </section>
@@ -841,9 +831,7 @@ body {
   <div class="gx-card gx-reveal"><h3><span class="ico">💡</span>ليه بالشكل ده؟</h3><ul><li>ليه بنبعت الـ index مش جهة الاتصال نفسها؟ عشان الشاشة بتقرا أحدث نسخة من الـ Provider دايمًا. لو خزنا نسخة قديمة، أي تعديل من حتة تانية مش هيظهر.</li><li>ليه الـ pop قبل الـ delete؟ عشان لو مسحنا الأول، سطر الحماية هيشتغل ويعرض صفحة فاضية للحظة وده شكله وحش. الرجوع الأول بيضمن انتقال نضيف.</li><li>ليه SingleChildScrollView؟ عشان لو العنوان طويل أو الشاشة صغيرة، المحتوى ينزل بالسكرول بدل ما يتقطع ويعمل overflow أصفر وأسود.</li></ul></div>
   <div class="gx-card gx-reveal"><h3><span class="ico">🔗</span>مرتبط بإيه في المشروع؟</h3><ul><li>البيانات المعروضة هنا جاية من نفس قايمة ملك (شاشة 3) اللي اسماعيل بيعرضها (شاشة 5).</li><li>زرار Edit بيفتح شاشة رقيه في وضع التعديل (شاشة 6).</li><li>زرار Delete بينفذ دالة صديق deleteContact (شاشة 4).</li></ul></div>
   <div class="gx-quote gx-reveal">
-    <div class="gx-quote-tag">اقتباس ريك سانشيز</div>
     <p class="gx-quote-en" dir="ltr">&ldquo;I&#x27;m not the nicest guy in the universe, because I&#x27;m the smartest. And being nice is something stupid people do to hedge their bets.&rdquo;</p>
-    <p class="gx-quote-ar">أنا مش ألطف واحد في الكون، عشان أنا أذكى واحد فيه. واللطافة دي حاجة الأغبياء بيعملوها عشان يضمنوا نفسهم.</p>
   </div>
   <div class="gx-pager"><a class="gx-btn ghost" href="#6">← الشاشة اللي قبلها</a><a class="gx-btn" href="#8">الشاشة اللي بعدها ←</a></div>
 </section>
@@ -893,9 +881,7 @@ body {
   <div class="gx-card gx-reveal"><h3><span class="ico">💡</span>ليه بالشكل ده؟</h3><ul><li>ليه التحقق قبل الـ Provider مش جواه؟ عشان البيانات الوحشة متتحركش من مكانها أصلًا. كل ما التحقق يبقى أقرب للمدخل، كل ما باقي النظام يبقى أأمن.</li><li>ليه قاعدة واحدة بس (الاسم)؟ عشان المطلوب بساطة تامة. التليفون والإيميل والعنوان اختياريين، والاسم هو الشيء الوحيد اللي من غيره جهة الاتصال مالهاش معنى.</li><li>ليه الثيم في مكان واحد؟ عشان لو عايز تغير شكل التطبيق كله، تغير سطرين في main.dart بدل ما تمشي على 5 شاشات. مصدر واحد للستايل زي ما في مصدر واحد للبيانات.</li></ul></div>
   <div class="gx-card gx-reveal"><h3><span class="ico">🔗</span>مرتبط بإيه في المشروع؟</h3><ul><li>دالة saveContact دي جوه شاشة رقيه (شاشة 6)، والكنترولرز اللي بتقرا منهم شرحناهم هناك.</li><li>الثيم ده معمول في main.dart اللي مصطفى شرحه في شاشة 1.</li><li>بعد الحفظ، الدوال اللي بتتنده هي بتاعة ملك وصديق (شاشات 3 و 4)، والنتيجة بتظهر في شاشات اسماعيل وروضه (5 و 7).</li></ul></div>
   <div class="gx-quote gx-reveal">
-    <div class="gx-quote-tag">اقتباس ريك سانشيز</div>
     <p class="gx-quote-en" dir="ltr">&ldquo;School&#x27;s not a place for smart people, Morty!&rdquo;</p>
-    <p class="gx-quote-ar">المدرسة مش مكان للناس الشاطرة يا مورتي!</p>
   </div>
   <div class="gx-pager"><a class="gx-btn ghost" href="#7">← الشاشة اللي قبلها</a><span></span></div>
 </section><div class="gx-footer">الفريق: مصطفى - سيد - ملك - صديق - اسماعيل - رقيه - روضه - حسين<br>مشروع Mobile Computing - Flutter + Hive + Provider</div>
