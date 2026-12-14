@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080a">
+<title>Flutter Practical Learning — مشروع إدارة جهات الاتصال</title>
+<meta name="description" content="شرح كامل بالمصري لمشروع إدارة جهات الاتصال: Flutter + Hive + Provider. 8 شاشات، 8 أعضاء، الكود الحقيقي وشرحه سطر بسطر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./libs/three.module.js",
+    "three/addons/": "./libs/addons/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="scrollbar" aria-hidden="true"><span id="scrollbar-fill"></span></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Flutter Practical Learning">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M6.5 2.5h11A1.5 1.5 0 0 1 19 4v16a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M9.5 5.5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand__text">
+      <span class="brand__name">Flutter Practical</span>
+      <span class="brand__sub">Contact Management</span>
+    </span>
+  </a>
+
+  <nav class="nav" aria-label="أقسام الصفحة">
+    <a href="#story" class="nav__link">الحكاية</a>
+    <a href="#team" class="nav__link">الفريق</a>
+    <a href="#screens" class="nav__link">الشاشات</a>
+    <a href="#end" class="nav__link">النهاية</a>
+  </nav>
+
+  <div class="topbar__meta">
+    <span class="dot-live" aria-hidden="true"></span>
+    <span>8 شاشات</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================= HERO ============================= -->
+  <section class="hero" id="top">
+    <div class="hero__stage">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="orb orb--a"></span>
+        <span class="orb orb--b"></span>
+        <span class="hero__grid"></span>
+      </div>
+
+      <canvas id="phone-canvas" aria-label="موبايل ثلاثي الأبعاد بيتجمع وبيتفك مع السكرول"></canvas>
+
+      <div class="hero__inner">
+        <div class="hero__intro" id="hero-intro">
+          <p class="eyebrow" data-hero="0">
+            <span class="eyebrow__dot"></span>
+            Mobile Computing · Graduation Project
+          </p>
+          <h1 class="display hero__title">
+            <span class="line"><span>Contact</span></span>
+            <span class="line"><span class="accent-word">Management.</span></span>
+          </h1>
+          <p class="hero__sub">
+            A Flutter project, explained line by line.
+            <b>Flutter + Hive + Provider</b> — 8 screens, 8 members, one full story.
+          </p>
+          <div class="hero__chips">
+            <span class="chip chip--glass">08 Screens</span>
+            <span class="chip chip--glass">08 Members</span>
+            <span class="chip chip--glass">Line by line</span>
+          </div>
+        </div>
+
+        <div class="hero__caption" id="hero-caption" aria-live="polite">
+          <span class="hero__phase" id="hero-phase">PHASE 01 — UNCOLLECTED</span>
+          <span class="hero__caption-title" id="hero-caption-title">كل جزء لوحده</span>
+          <span class="hero__caption-sub" id="hero-caption-sub">شاشة، بطارية، بورد، كاميرا.. كل واحد في اتجاه.</span>
+        </div>
+
+        <div class="hero__hud">
+          <div class="hud__steps" id="hud-steps" aria-hidden="true">
+            <span class="hud__step" data-step="0"><i></i>متفكك</span>
+            <span class="hud__step" data-step="1"><i></i>بيتجمع</span>
+            <span class="hud__step" data-step="2"><i></i>شغال</span>
+            <span class="hud__step" data-step="3"><i></i>بيتفك تاني</span>
+          </div>
+          <span class="hud__scroll" id="hud-scroll">
+            اسحب
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero__fallback" id="hero-fallback" aria-hidden="true">
+        <div class="fb-phone">
+          <div class="fb-phone__screen">
+            <span class="fb-bar"></span>
+            <span class="fb-row"></span><span class="fb-row"></span><span class="fb-row"></span><span class="fb-row"></span>
+            <span class="fb-fab">+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STORY ============================ -->
+  <section class="story" id="story">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="eyebrow__dot eyebrow__dot--lime"></span>THE STORY</p>
+      <h2 class="statement" data-words dir="ltr">
+        One project, <em>8 screens</em>, and 8 people. Each took a part, understood it, and wrote it in Egyptian.
+      </h2>
+      <p class="story__lead reveal">
+        تطبيق إدارة جهات اتصال شغال بجد: بيخزّن على الموبايل نفسه، وبيحدّث الواجهة في نفس اللحظة اللي البيانات بتتغير فيها.
+        هنا الشرح الكامل — ملف ملف، وسطر سطر — بنفس الترتيب اللي ممكن تقرأه أو تشغّله.
+      </p>
+
+      <div class="stats">
+        <div class="stat reveal">
+          <span class="stat__num" data-count-to="8" data-pad="2">08</span>
+          <span class="stat__label">شاشات</span>
+          <span class="stat__hint">من التهيئة للتفاصيل</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-count-to="3" data-pad="2">03</span>
+          <span class="stat__label">باكدجات</span>
+          <span class="stat__hint">provider · hive · hive_flutter</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-count-to="4" data-pad="2">04</span>
+          <span class="stat__label">حقول لكل جهة اتصال</span>
+          <span class="stat__hint">name · phone · email · address</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-count-to="20" data-pad="2">20</span>
+          <span class="stat__label">سطر أدابتر بإيدينا</span>
+          <span class="stat__hint">من غير أي code generation</span>
+        </div>
+      </div>
+
+      <div class="stackline reveal" aria-hidden="true">
+        <span>flutter</span><i>+</i><span>hive</span><i>+</i><span>provider</span><i>=</i><span class="stackline__out">contact management</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== MARQUEE =========================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__row">
+      <div class="marquee__track">
+        <span>مصطفى</span><b>✦</b><span>سيد</span><b>✦</b><span>ملك</span><b>✦</b><span>صديق</span><b>✦</b>
+        <span>اسماعيل</span><b>✦</b><span>رقيه</span><b>✦</b><span>روضه</span><b>✦</b><span>حسين</span><b>✦</b>
+        <span>مصطفى</span><b>✦</b><span>سيد</span><b>✦</b><span>ملك</span><b>✦</b><span>صديق</span><b>✦</b>
+        <span>اسماعيل</span><b>✦</b><span>رقيه</span><b>✦</b><span>روضه</span><b>✦</b><span>حسين</span><b>✦</b>
+        <span>مصطفى</span><b>✦</b><span>سيد</span><b>✦</b><span>ملك</span><b>✦</b><span>صديق</span><b>✦</b>
+        <span>اسماعيل</span><b>✦</b><span>رقيه</span><b>✦</b><span>روضه</span><b>✦</b><span>حسين</span><b>✦</b>
+      </div>
+    </div>
+    <div class="marquee__row marquee__row--rev">
+      <div class="marquee__track">
+        <span>Flutter</span><b>✳</b><span>Hive</span><b>✳</b><span>Provider</span><b>✳</b><span>Dart</span><b>✳</b>
+        <span>Flutter</span><b>✳</b><span>Hive</span><b>✳</b><span>Provider</span><b>✳</b><span>Dart</span><b>✳</b>
+        <span>Flutter</span><b>✳</b><span>Hive</span><b>✳</b><span>Provider</span><b>✳</b><span>Dart</span><b>✳</b>
+        <span>Flutter</span><b>✳</b><span>Hive</span><b>✳</b><span>Provider</span><b>✳</b><span>Dart</span><b>✳</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ TEAM ============================ -->
+  <section class="team" id="team">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal"><span class="eyebrow__dot eyebrow__dot--sky"></span>THE TEAM · 08</p>
+        <h2 class="section-title reveal">Every name, <span class="serif">a screen behind it</span></h2>
+        <p class="section-sub reveal">دوس على أي اسم، هتوديك على الشرح بتاعه على طول.</p>
+      </div>
+
+      <div class="members" id="members">
+        <a class="member reveal" href="#ch1" data-tilt>
+          <span class="member__num">01</span>
+          <span class="member__glow"></span>
+          <h3 class="member__name">مصطفى</h3>
+          <p class="member__role">تجهيز المشروع والتنقل</p>
+          <span class="member__file" dir="ltr">main.dart</span>
+          <span class="member__arrow">↙</span>
+        </a>
+        <a class="member reveal" href="#ch2" data-tilt>
+          <span class="member__num">02</span>
+          <span class="member__glow"></span>
+          <h3 class="member__name">سيد</h3>
+          <p class="member__role">موديل جهة الاتصال و Hive</p>
+          <span class="member__file" dir="ltr">contact.dart</span>
+          <span class="member__arrow">↙</span>
+        </a>
+        <a class="member reveal" href="#ch3" data-tilt>
+          <span class="member__num">03</span>
+          <span class="member__glow"></span>
+          <h3 class="member__name">ملك</h3>
+          <p class="member__role">جلب وإضافة جهات الاتصال</p>
+          <span class="member__file" dir="ltr">contact_provider.dart</span>
+          <span class="member__arrow">↙</span>
+        </a>
+        <a class="member reveal" href="#ch4" data-tilt>
+          <span class="member__num">04</span>
+          <span class="member__glow"></span>
+          <h3 class="member__name">صديق</h3>
+          <p class="member__role">تعديل وحذف جهات الاتصال</p>
+          <span class="member__file" dir="ltr">contact_provider.dart</span>
+          <span class="member__arrow">↙</span>
+        </a>
+        <a class="member reveal" href="#ch5" data-tilt>
+          <span class="member__num">05</span>
+          <span class="member__glow"></span>
+          <h3 class="member__name">اسماعيل</h3>
+          <p class="member__role">الشاشة الرئيسية للقايمة</p>
+          <span class="member__file" dir="ltr">contacts_home_screen.dart</span>
+          <span class="member__arrow">↙</span>
+        </a>
+        <a class="member reveal" href="#ch6" data-tilt>
+          <span class="member__num">06</span>
+          <span class="member__glow"></span>
+          <h3 class="member__name">رقيه</h3>
+          <p class="member__role">شاشة الإضافة والتعديل</p>
+          <span class="member__file" dir="ltr">add_edit_contact_screen.dart</span>
+          <span class="member__arrow">↙</span>
+        </a>
+        <a class="member reveal" href="#ch7" data-tilt>
+          <span class="member__num">07</span>
+          <span class="member__glow"></span>
+          <h3 class="member__name">روضه</h3>
+          <p class="member__role">شاشة تفاصيل جهة الاتصال</p>
+          <span class="member__file" dir="ltr">contact_details_screen.dart</span>
+          <span class="member__arrow">↙</span>
+        </a>
+        <a class="member reveal" href="#ch8" data-tilt>
+          <span class="member__num">08</span>
+          <span class="member__glow"></span>
+          <h3 class="member__name">حسين</h3>
+          <p class="member__role">التحقق من البيانات والثيم</p>
+          <span class="member__file" dir="ltr">saveContact() + theme</span>
+          <span class="member__arrow">↙</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== SCREENS =========================== -->
+  <section class="screens" id="screens">
+    <div class="wrap section-head section-head--wide">
+      <p class="eyebrow reveal"><span class="eyebrow__dot eyebrow__dot--pink"></span>THE SCREENS · 08 FILES</p>
+      <h2 class="section-title reveal">The screens, <span class="serif">the code behind them</span></h2>
+      <p class="section-sub reveal">الكود الحقيقي زي ما اتكتب بالظبط. كل كارت فيه: بيعمل إيه، سطر بسطر، ليه بالشكل ده، ومرتبط بإيه.</p>
+    </div>
+
+    <div id="chapters">
+      <section class="chapter" id="ch1" data-accent="1" data-num="01">
+  <div class="chapter__grid">
+    <aside class="chapter__rail" aria-hidden="true">
+      <span class="chapter__num" data-count="1">01</span>
+      <span class="chapter__rule"></span>
+      <span class="chapter__of">/ 08</span>
+    </aside>
+    <div class="chapter__col">
+      <header class="chapter__head" data-reveal>
+        <span class="chip">شاشة 1 من 8</span>
+        <h2 class="chapter__name" data-split>مصطفى</h2>
+        <p class="chapter__topic">تجهيز المشروع والتنقل بين الشاشات<span class="topic-en" dir="ltr">Project Setup &amp; App Navigation</span></p>
+        <p class="chapter__files">الملفات: <code dir="ltr">lib/main.dart + pubspec.yaml</code></p>
+      </header>
+      <p class="chapter__intro" data-reveal>الملف ده هو نقطة تشغيل التطبيق كله. أي تطبيق فلاتر بيبدأ من الدالة main()، وإحنا قبل ما نشغل الواجهة، بنجهز قاعدة البيانات Hive، وبنسجل الأدابتر، وبنفتح الصندوق، وبعدين نوصل الـ Provider بالتطبيق.</p>
+<figure class="shot" data-reveal>
+  <div class="shot__frame">
+    <div class="shot__notch"></div>
+    <img src="assets/mostafa-ui.png" alt="لقطة شاشة مصطفى من التطبيق مع تعليمات" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="shot__cap">لقطة حقيقية من التطبيق متعلّم عليها: كل مربع ملوّن بيربط جزء من الشاشة بالكود اللي بيعمله.</figcaption>
+</figure>
+<div class="stack stack--code">
+<div class="code" data-reveal>
+  <div class="code__head">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__path">lib/main.dart</span>
+    <button class="code__copy" type="button" aria-label="نسخ الكود">نسخ</button>
+  </div>
+  <div class="code__scroll"><pre dir="ltr"><code><span class="k">import</span> <span class="s">&#x27;package:flutter/material.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;package:hive_flutter/hive_flutter.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;package:provider/provider.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;models/contact.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;providers/contact_provider.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;screens/contacts_home_screen.dart&#x27;</span>;
+
+<span class="k">void</span> main() <span class="k">async</span> {
+  <span class="c">// Needed because we do async work before runApp.</span>
+  WidgetsFlutterBinding.ensureInitialized();
+
+  <span class="c">// Start Hive, register the Contact adapter, and open the contacts box.</span>
+  <span class="k">await</span> Hive.initFlutter();
+  Hive.registerAdapter(ContactAdapter());
+  <span class="k">await</span> Hive.openBox&lt;Contact&gt;(<span class="s">&#x27;contacts&#x27;</span>);
+
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) =&gt; ContactProvider()..getContacts(),
+      child: <span class="k">const</span> ContactManagementApp(),
+    ),
+  );
+}
+
+<span class="k">class</span> ContactManagementApp <span class="k">extends</span> StatelessWidget {
+  <span class="k">const</span> ContactManagementApp({<span class="k">super</span>.key});
+
+  @<span class="k">override</span>
+  <span class="k">Widget</span> <span class="k">build</span>(BuildContext context) {
+    <span class="k">return</span> MaterialApp(
+      title: <span class="s">&#x27;Contact Management&#x27;</span>,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        <span class="c">// Small touch: a solid teal app bar with white text.</span>
+        appBarTheme: <span class="k">const</span> AppBarTheme(
+          backgroundColor: Colors.teal,
+          foregroundColor: Colors.white,
+        ),
+      ),
+      home: <span class="k">const</span> ContactsHomeScreen(),
+    );
+  }
+}</code></pre></div>
+</div>
+<div class="code" data-reveal>
+  <div class="code__head">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__path">pubspec.yaml (الجزء المهم)</span>
+    <button class="code__copy" type="button" aria-label="نسخ الكود">نسخ</button>
+  </div>
+  <div class="code__scroll"><pre dir="ltr"><code>dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.5+1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0</code></pre></div>
+</div>
+</div>
+<div class="stack stack--cards">
+<article class="card card--what" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">⚙️</span>
+    <h3>الكود ده بيعمل إيه؟</h3>
+    <span class="card__tag">الوظيفة</span>
+  </header>
+  <div class="card__body"><ul><li>WidgetsFlutterBinding.ensureInitialized(): لازم أول سطر. بنجهز محرك فلاتر قبل ما نعمل أي حاجة async قبل runApp.</li><li>Hive.initFlutter(): بتشغل Hive وبتعرف مكان التخزين على الموبايل لوحدها، من غير ما نكتب مسار بإيدنا.</li><li>Hive.registerAdapter(ContactAdapter()): بنعلم Hive يخزن ويقرا الـ Contact. بتتعمل مرة واحدة بس، لو اتكررت هيجيب error.</li><li>Hive.openBox&lt;Contact&gt;(&#x27;contacts&#x27;): بنفتح الصندوق اللي اسمه contacts، وده مكان تخزين كل جهات الاتصال.</li><li>ChangeNotifierProvider: بيخلي الـ ContactProvider متاح في كل الشاشات، والسطر ..getContacts() بيحمل البيانات المحفوظة أول ما التطبيق يفتح.</li><li>التنقل بين الشاشات بيتم بـ Navigator.push مع MaterialPageRoute: زرار + بيروح لشاشة الإضافة، والضغط على جهة اتصال بيفتح التفاصيل، ومن التفاصيل بنقدر نروح للتعديل.</li><li>الألوان: Teal هو اللون الأساسي، الـ AppBar أخضر تيل ثابت والكتابة عليه بيضا، وزراير الحذف حمرا.</li></ul></div>
+</article>
+<article class="card card--line" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔬</span>
+    <h3>سطر بسطر في أهم الأسطر</h3>
+    <span class="card__tag">سطر بسطر</span>
+  </header>
+  <div class="card__body"><table class="lines"><tbody><tr><td class="lc"><code>void main() async</code></td><td>أول دالة بيتم استدعاؤها في أي تطبيق فلاتر خالص. كلمة async معناها إن جواها أوامر بتاخد وقت (زي فتح قاعدة البيانات)، فبنقدر نستخدم await جواها.</td></tr><tr><td class="lc"><code>WidgetsFlutterBinding.ensureInitialized()</code></td><td>بنجهز محرك فلاتر نفسه قبل أي عملية async. من غير السطر ده، استدعاء Hive.initFlutter() قبل runApp كان هيرمي خطأ، لأن المحرك لسه مش جاهز يكلم نظام التشغيل.</td></tr><tr><td class="lc"><code>await Hive.initFlutter()</code></td><td>بتشغل قاعدة بيانات Hive وبتحدد لوحدها مكان التخزين الصح على الموبايل. كلمة await معناها: استنى لما تخلص، مكملش، عشان منفتحش الصندوق قبل ما Hive تكون جاهزة.</td></tr><tr><td class="lc"><code>Hive.registerAdapter(ContactAdapter())</code></td><td>بنقول لـ Hive: لو شفت كلاس اسمه Contact، اعرف تخزنه واقراه بالطريقة اللي في الأدابتر. من غير التسجيل ده، أول محاولة تخزين كانت هتبوظ.</td></tr><tr><td class="lc"><code>await Hive.openBox&lt;Contact&gt;(&#x27;contacts&#x27;)</code></td><td>بنفتح صندوق التخزين اللي اسمه contacts. لو مش موجود بيتعمل أوتوماتيك. من اللحظة دي أي حتة في التطبيق تقدر توصله باسمه.</td></tr><tr><td class="lc"><code>runApp(ChangeNotifierProvider(...))</code></td><td>دي اللحظة اللي الواجهة بتظهر فيها. بنلف التطبيق كله بـ ChangeNotifierProvider عشان أي شاشة تحتاج البيانات تلاقيها، والسطر ..getContacts() بيحمل المحفوظ قبل ما أول شاشة تظهر.</td></tr></tbody></table></div>
+</article>
+<article class="card card--why" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">💡</span>
+    <h3>ليه بالشكل ده؟</h3>
+    <span class="card__tag">ليه كده</span>
+  </header>
+  <div class="card__body"><ul><li>ليه كل التجهيز ده في main؟ عشان يحصل مرة واحدة بس قبل ما التطبيق يفتح. لو اتعمل جوه شاشة، كان هيحصل كل ما الشاشة تتبني من جديد، وده بطء وأخطاء.</li><li>ليه await لكل خطوة؟ عشان الترتيب مضمون: التهيئة، بعدين التسجيل، بعدين الفتح، بعدين التشغيل. أي خطوة قبل وقتها = crash.</li><li>ليه الـ Provider على قمة الشجرة؟ عشان الشاشات الخمسة كلها تشوف نفس النسخة من البيانات. نسخة واحدة، مصدر حقيقة واحد، مفيش تضارب.</li></ul></div>
+</article>
+<article class="card card--links" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔗</span>
+    <h3>مرتبط بإيه في المشروع؟</h3>
+    <span class="card__tag">الروابط</span>
+  </header>
+  <div class="card__body"><ul><li>الصندوق اللي فتحناه هنا هو نفسه اللي ملك وصديق بيستخدموه في شاشة 3 و 4 (الـ ContactProvider).</li><li>الأدابتر اللي سجلناه هنا هو اللي سيد شرحه سطر سطر في شاشة 2.</li><li>أول شاشة بتظهر بعد runApp هي شاشة اسماعيل الرئيسية (شاشة 5)، لأنها المكتوبة في home.</li></ul></div>
+</article>
+</div>
+<figure class="quote" data-reveal>
+  <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+  <blockquote class="quote__text" dir="ltr">&ldquo;Sometimes science is more art than science.&rdquo;</blockquote>
+  <figcaption>Quote</figcaption>
+</figure>
+<nav class="pager" aria-label="التنقل بين الشاشات">
+      <span></span>
+      <a class="pager__link pager__link--next" href="#ch2"><span class="pager__label">الشاشة اللي بعدها</span><span class="pager__arrow">←</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2" data-accent="2" data-num="02">
+  <div class="chapter__grid">
+    <aside class="chapter__rail" aria-hidden="true">
+      <span class="chapter__num" data-count="2">02</span>
+      <span class="chapter__rule"></span>
+      <span class="chapter__of">/ 08</span>
+    </aside>
+    <div class="chapter__col">
+      <header class="chapter__head" data-reveal>
+        <span class="chip">شاشة 2 من 8</span>
+        <h2 class="chapter__name" data-split>سيد</h2>
+        <p class="chapter__topic">موديل جهة الاتصال وقاعدة بيانات Hive<span class="topic-en" dir="ltr">Contact Model &amp; Hive Database</span></p>
+        <p class="chapter__files">الملفات: <code dir="ltr">lib/models/contact.dart</code></p>
+      </header>
+      <p class="chapter__intro" data-reveal>الملف ده فيه حاجتين: شكل جهة الاتصال نفسها (الكلاس Contact)، والأدابتر اللي بيخلي Hive يعرف يخزنها. Hive بيفهم الأنواع الجاهزة زي String و int، لكن كلاس إحنا اللي عملناه لازم نعلمه بنفسنا.</p>
+<figure class="shot" data-reveal>
+  <div class="shot__frame">
+    <div class="shot__notch"></div>
+    <img src="assets/sayed-ui.png" alt="لقطة شاشة سيد من التطبيق مع تعليمات" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="shot__cap">لقطة حقيقية من التطبيق متعلّم عليها: كل مربع ملوّن بيربط جزء من الشاشة بالكود اللي بيعمله.</figcaption>
+</figure>
+<div class="stack stack--code">
+<div class="code" data-reveal>
+  <div class="code__head">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__path">lib/models/contact.dart</span>
+    <button class="code__copy" type="button" aria-label="نسخ الكود">نسخ</button>
+  </div>
+  <div class="code__scroll"><pre dir="ltr"><code><span class="k">import</span> <span class="s">&#x27;package:hive/hive.dart&#x27;</span>;
+
+<span class="c">// A single contact with its four fields.</span>
+<span class="k">class</span> Contact {
+  String name;
+  String phone;
+  String email;
+  String address;
+
+  Contact({
+    <span class="k">required</span> <span class="k">this</span>.name,
+    <span class="k">required</span> <span class="k">this</span>.phone,
+    <span class="k">required</span> <span class="k">this</span>.email,
+    <span class="k">required</span> <span class="k">this</span>.address,
+  });
+}
+
+<span class="c">// Teaches Hive how to save and load a Contact (written by hand, no code generation).</span>
+<span class="k">class</span> ContactAdapter <span class="k">extends</span> TypeAdapter&lt;Contact&gt; {
+  @<span class="k">override</span>
+  <span class="k">final</span> int typeId = 0;
+
+  @<span class="k">override</span>
+  Contact read(BinaryReader reader) {
+    <span class="k">return</span> Contact(
+      name: reader.readString(),
+      phone: reader.readString(),
+      email: reader.readString(),
+      address: reader.readString(),
+    );
+  }
+
+  @<span class="k">override</span>
+  <span class="k">void</span> write(BinaryWriter writer, Contact obj) {
+    writer.writeString(obj.name);
+    writer.writeString(obj.phone);
+    writer.writeString(obj.email);
+    writer.writeString(obj.address);
+  }
+}</code></pre></div>
+</div>
+</div>
+<div class="stack stack--cards">
+<article class="card card--what" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">⚙️</span>
+    <h3>الكود ده بيعمل إيه؟</h3>
+    <span class="card__tag">الوظيفة</span>
+  </header>
+  <div class="card__body"><ul><li>الكلاس Contact فيه 4 خانات بس: name و phone و email و address، وكلهم String، زي ما الدكتور طلب بالظبط من غير أي زيادة.</li><li>الدالة write: بتحول الـ Contact لبيانات متتالية، بتكتب الخانات الأربعة واحدة ورا التانية.</li><li>الدالة read: بتقرا نفس الخانات بنفس الترتيب بالظبط وترجعلك Contact جديد. الترتيب هنا لازم يطابق write.</li><li>typeId = 0: رقم مميز للأدابتر ده جوه Hive. لو ضفنا موديل تاني في المستقبل، هيديله رقم مختلف زي 1.</li><li>كتبنا الأدابتر بإيدنا من غير مكتبات توليد كود، عشان نلتزم بقاعدة المشروع: أقل عدد ممكن من الباكدجات.</li><li>Hive بيخزن البيانات في ملفات حقيقية على الموبايل، عشان كده جهات الاتصال بتفضل موجودة لما تقفل التطبيق وتفتحه تاني. جربها بنفسك في العرض.</li></ul></div>
+</article>
+<article class="card card--line" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔬</span>
+    <h3>سطر بسطر في أهم الأسطر</h3>
+    <span class="card__tag">سطر بسطر</span>
+  </header>
+  <div class="card__body"><table class="lines"><tbody><tr><td class="lc"><code>class Contact</code></td><td>تعريف شكل جهة الاتصال: قالب ثابت فيه 4 خانات. أي جهة اتصال في التطبيق كله لازم تمشي على القالب ده، مفيش جهة اتصال ناقصة ولا زيادة.</td></tr><tr><td class="lc"><code>required this.name</code></td><td>في الكونستراكتور، required معناها إنك مستحيل تعمل Contact من غير ما تديله اسم. فلاتر هيرفض الكود أصلًا لو نسيت. دي حماية وقت الكتابة مش وقت التشغيل.</td></tr><tr><td class="lc"><code>class ContactAdapter extends TypeAdapter&lt;Contact&gt;</code></td><td>الأدابتر هو المترجم بين الكلاس بتاعنا وHive. Hive بيفهم بايتات بس، فالأدابتر بيعرفه يحول Contact لبايتات والعكس.</td></tr><tr><td class="lc"><code>final int typeId = 0</code></td><td>رقم تعريفي ثابت للأدابتر جوه Hive. لازم يكون فريد لكل موديل. إحنا عندنا موديل واحد فخد الرقم 0.</td></tr><tr><td class="lc"><code>Contact read(BinaryReader reader)</code></td><td>لما Hive يجيب البيانات من على الجهاز، بينده read عشان ترجعله Contact. بتقرا الخانات الأربعة بنفس ترتيب الكتابة بالظبط: name ثم phone ثم email ثم address.</td></tr><tr><td class="lc"><code>void write(BinaryWriter writer, Contact obj)</code></td><td>عند الحفظ، بيتنده write فتكتب الخانات واحدة ورا التانية. لو الترتيب هنا اختلف عن read ولو بحرف، البيانات هتتقرا غلط والقيم هتتلخبط.</td></tr></tbody></table></div>
+</article>
+<article class="card card--why" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">💡</span>
+    <h3>ليه بالشكل ده؟</h3>
+    <span class="card__tag">ليه كده</span>
+  </header>
+  <div class="card__body"><ul><li>ليه كتبنا الأدابتر بإيدينا؟ لأن قواعد المشروع بتمنع مكتبات زيادة زي hive_generator، فكتبناه يدوي: 20 سطر بس وشغال تمام.</li><li>ليه كل الخانات String؟ عشان المطلوب بالظبط: اسم وتليفون وإيميل وعنوان. التليفون String مش int لأن أرقام التليفون ممكن تبدأ بصفر أو فيها +، والحسابات عليها مش مطلوبة.</li><li>ليه مفيش id لكل جهة اتصال؟ لأن Hive بيرقم السجلات تلقائي بالترتيب (index)، فمش محتاجين نضيف حاجة زيادة على المطلوب.</li></ul></div>
+</article>
+<article class="card card--links" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔗</span>
+    <h3>مرتبط بإيه في المشروع؟</h3>
+    <span class="card__tag">الروابط</span>
+  </header>
+  <div class="card__body"><ul><li>الأدابتر ده بيتسجل مرة واحدة في main.dart، وده اللي مصطفى شرحه في شاشة 1.</li><li>ملك وصديق بيستخدموا الكلاس ده في كل عمليات الـ Provider (شاشات 3 و 4).</li><li>رقيه بتعمل Contact جديد من الفورم باستخدام نفس الكونستراكتور ده (شاشة 6).</li></ul></div>
+</article>
+</div>
+<figure class="quote" data-reveal>
+  <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+  <blockquote class="quote__text" dir="ltr">&ldquo;stay safe, and be kind, its cool&rdquo;</blockquote>
+  <figcaption>just me</figcaption>
+</figure>
+<nav class="pager" aria-label="التنقل بين الشاشات">
+      <a class="pager__link pager__link--prev" href="#ch1"><span class="pager__arrow">←</span><span class="pager__label">الشاشة اللي قبلها</span></a>
+      <a class="pager__link pager__link--next" href="#ch3"><span class="pager__label">الشاشة اللي بعدها</span><span class="pager__arrow">←</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3" data-accent="3" data-num="03">
+  <div class="chapter__grid">
+    <aside class="chapter__rail" aria-hidden="true">
+      <span class="chapter__num" data-count="3">03</span>
+      <span class="chapter__rule"></span>
+      <span class="chapter__of">/ 08</span>
+    </aside>
+    <div class="chapter__col">
+      <header class="chapter__head" data-reveal>
+        <span class="chip">شاشة 3 من 8</span>
+        <h2 class="chapter__name" data-split>ملك</h2>
+        <p class="chapter__topic">جلب وإضافة جهات الاتصال<span class="topic-en" dir="ltr">ContactProvider: Get &amp; Add</span></p>
+        <p class="chapter__files">الملفات: <code dir="ltr">lib/providers/contact_provider.dart</code></p>
+      </header>
+      <p class="chapter__intro" data-reveal>الـ ContactProvider هو مدير البيانات كله. الشاشات مبتكلمش Hive على طول، بتكلم الـ Provider وهو يتصرف. ده اللي بيخلي الكود نضيف ومقسوم صح: الواجهة لوحدها والبيانات لوحدها.</p>
+<figure class="shot" data-reveal>
+  <div class="shot__frame">
+    <div class="shot__notch"></div>
+    <img src="assets/malak-ui.png" alt="لقطة شاشة ملك من التطبيق مع تعليمات" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="shot__cap">لقطة حقيقية من التطبيق متعلّم عليها: كل مربع ملوّن بيربط جزء من الشاشة بالكود اللي بيعمله.</figcaption>
+</figure>
+<div class="stack stack--code">
+<div class="code" data-reveal>
+  <div class="code__head">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__path">lib/providers/contact_provider.dart</span>
+    <button class="code__copy" type="button" aria-label="نسخ الكود">نسخ</button>
+  </div>
+  <div class="code__scroll"><pre dir="ltr"><code><span class="k">import</span> <span class="s">&#x27;package:flutter/foundation.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;package:hive/hive.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;../models/contact.dart&#x27;</span>;
+
+<span class="c">// Holds the contacts list and talks to the Hive box.</span>
+<span class="k">class</span> ContactProvider <span class="k">extends</span> ChangeNotifier {
+  <span class="k">final</span> Box&lt;Contact&gt; _box = Hive.box&lt;Contact&gt;(<span class="s">&#x27;contacts&#x27;</span>);
+
+  List&lt;Contact&gt; contacts = [];
+
+  <span class="c">// GET: read all contacts from Hive into the list.</span>
+  <span class="k">void</span> getContacts() {
+    contacts = _box.values.toList();
+    notifyListeners();
+  }
+
+  <span class="c">// ADD: save a new contact in Hive, then refresh the list.</span>
+  <span class="k">Future</span>&lt;<span class="k">void</span>&gt; addContact(Contact contact) <span class="k">async</span> {
+    <span class="k">await</span> _box.add(contact);
+    getContacts();
+  }
+
+  <span class="c">// UPDATE: replace the contact at the given index, then refresh the list.</span>
+  <span class="k">Future</span>&lt;<span class="k">void</span>&gt; updateContact(int index, Contact contact) <span class="k">async</span> {
+    <span class="k">await</span> _box.putAt(index, contact);
+    getContacts();
+  }
+
+  <span class="c">// DELETE: remove the contact at the given index, then refresh the list.</span>
+  <span class="k">Future</span>&lt;<span class="k">void</span>&gt; deleteContact(int index) <span class="k">async</span> {
+    <span class="k">await</span> _box.deleteAt(index);
+    getContacts();
+  }
+}</code></pre></div>
+</div>
+</div>
+<div class="stack stack--cards">
+<article class="card card--what" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">⚙️</span>
+    <h3>الكود ده بيعمل إيه؟</h3>
+    <span class="card__tag">الوظيفة</span>
+  </header>
+  <div class="card__body"><ul><li>الكلاس وارث من ChangeNotifier، يعني يقدر يقول للشاشات: البيانات اتغيرت، حدثوا نفسكم.</li><li>_box: الصندوق نفسه اللي فتحناه في main.dart، واخدينه هنا مرة واحدة ونستخدمه في كل العمليات.</li><li>contacts: قايمة فيها كل جهات الاتصال، والشاشات بتعرض منها على طول.</li><li>getContacts(): بتقرا كل القيم من الـ box وتحطهم في القايمة، وبعدين notifyListeners() عشان الشاشات تتحدث.</li><li>addContact(): بتاخد Contact جديد، بتخزنه في الـ box بـ box.add()، وبعدين بتنده getContacts() فتظهر على الشاشة فورًا.</li><li>ليه بننده getContacts() بعد كل عملية؟ عشان نضمن إن اللي على الشاشة هو نفسه اللي في قاعدة البيانات بالظبط، مفيش فرق بينهم أبدًا.</li></ul></div>
+</article>
+<article class="card card--line" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔬</span>
+    <h3>سطر بسطر في أهم الأسطر</h3>
+    <span class="card__tag">سطر بسطر</span>
+  </header>
+  <div class="card__body"><table class="lines"><tbody><tr><td class="lc"><code>class ContactProvider extends ChangeNotifier</code></td><td>الوراثة من ChangeNotifier هي اللي بتدي الـ Provider قدرته السحرية: يقدر ينادي كل الشاشات اللي بتسمعه ويقولهم البيانات اتغيرت، حدثوا نفسكم.</td></tr><tr><td class="lc"><code>final Box&lt;Contact&gt; _box = Hive.box&lt;Contact&gt;(&#x27;contacts&#x27;)</code></td><td>بنمسك الصندوق اللي مصطفى فتحه في main.dart. علامة _ في الأول معناها private: مفيش شاشة تقدر تتعامل مع الصندوق مباشرة، لازم تعدي على دوال الـ Provider.</td></tr><tr><td class="lc"><code>List&lt;Contact&gt; contacts = []</code></td><td>القايمة اللي كل الشاشات بتعرض منها. بتبدأ فاضية، وأول ما التطبيق يفتح بتتملى بكل المحفوظ في Hive.</td></tr><tr><td class="lc"><code>void getContacts()</code></td><td>أهم دالة: بتقرا كل القيم من الصندوق (_box.values)، بتحولها لقايمة (toList)، بتحطها في contacts، وبعدين notifyListeners() فكل شاشة بتسمع تعيد رسم نفسها بالبيانات الجديدة.</td></tr><tr><td class="lc"><code>Future&lt;void&gt; addContact(Contact contact) async</code></td><td>بتاخد جهة الاتصال الجديدة، بتخزنها في الصندوق بـ await _box.add(contact)، وبعدين بتنده getContacts() عشان القايمة تتحدث والشاشة تظهر فيها الإضافة فورًا.</td></tr></tbody></table></div>
+</article>
+<article class="card card--why" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">💡</span>
+    <h3>ليه بالشكل ده؟</h3>
+    <span class="card__tag">ليه كده</span>
+  </header>
+  <div class="card__body"><ul><li>ليه الشاشات متكلمش Hive على طول؟ عشان لو قاعدة البيانات اتغيرت يوم ما، بنعدل ملف واحد بس بدل ما ندور في 5 شاشات. فصل الواجهة عن البيانات هو أساس الشغل النضيف.</li><li>ليه بننده getContacts() بعد كل إضافة؟ عشان نقرا من المصدر الحقيقي نفسه. مستحيل الشاشة تعرض حاجة مش متخزنة فعلًا، وده بيمنع أي فرق بين اللي شايفه واللي محفوظ.</li><li>ليه _box private؟ عشان نمنع أي حد (حتى إحنا بالغلط) من التخزين المباشر من غير تحديث القايمة. كل الطرق تعدي من بوابة واحدة.</li></ul></div>
+</article>
+<article class="card card--links" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔗</span>
+    <h3>مرتبط بإيه في المشروع؟</h3>
+    <span class="card__tag">الروابط</span>
+  </header>
+  <div class="card__body"><ul><li>الصندوق اللي بتقرا منه ملك اتفتح في شاشة مصطفى (شاشة 1) والكلاس اللي بتخزنه اتعمل في شاشة سيد (شاشة 2).</li><li>صديق بيكمل نفس الملف ده بعمليتي التعديل والحذف (شاشة 4).</li><li>اسماعيل بيعرض القايمة contacts دي بالظبط في الشاشة الرئيسية (شاشة 5)، ورقيه بتنده addContact من الفورم (شاشة 6).</li></ul></div>
+</article>
+</div>
+<figure class="quote" data-reveal>
+  <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+  <blockquote class="quote__text" dir="ltr">&ldquo;What stands in the way becomes the way.&rdquo;</blockquote>
+  <figcaption>Marcus Aurelius</figcaption>
+</figure>
+<nav class="pager" aria-label="التنقل بين الشاشات">
+      <a class="pager__link pager__link--prev" href="#ch2"><span class="pager__arrow">←</span><span class="pager__label">الشاشة اللي قبلها</span></a>
+      <a class="pager__link pager__link--next" href="#ch4"><span class="pager__label">الشاشة اللي بعدها</span><span class="pager__arrow">←</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4" data-accent="4" data-num="04">
+  <div class="chapter__grid">
+    <aside class="chapter__rail" aria-hidden="true">
+      <span class="chapter__num" data-count="4">04</span>
+      <span class="chapter__rule"></span>
+      <span class="chapter__of">/ 08</span>
+    </aside>
+    <div class="chapter__col">
+      <header class="chapter__head" data-reveal>
+        <span class="chip">شاشة 4 من 8</span>
+        <h2 class="chapter__name" data-split>صديق</h2>
+        <p class="chapter__topic">تعديل وحذف جهات الاتصال<span class="topic-en" dir="ltr">ContactProvider: Update &amp; Delete</span></p>
+        <p class="chapter__files">الملفات: <code dir="ltr">lib/providers/contact_provider.dart</code></p>
+      </header>
+      <p class="chapter__intro" data-reveal>نفس ملف الـ Provider اللي شرحته ملك، بس إحنا هنا مركزين على عمليتين: التعديل والحذف. الكود ده جزء من نفس الملف بالظبط، من غير أي تغيير.</p>
+<figure class="shot" data-reveal>
+  <div class="shot__frame">
+    <div class="shot__notch"></div>
+    <img src="assets/sadik-ui.png" alt="لقطة شاشة صديق من التطبيق مع تعليمات" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="shot__cap">لقطة حقيقية من التطبيق متعلّم عليها: كل مربع ملوّن بيربط جزء من الشاشة بالكود اللي بيعمله.</figcaption>
+</figure>
+<div class="stack stack--code">
+<div class="code" data-reveal>
+  <div class="code__head">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__path">جزء من lib/providers/contact_provider.dart</span>
+    <button class="code__copy" type="button" aria-label="نسخ الكود">نسخ</button>
+  </div>
+  <div class="code__scroll"><pre dir="ltr"><code><span class="c">// UPDATE: replace the contact at the given index, then refresh the list.</span>
+<span class="k">Future</span>&lt;<span class="k">void</span>&gt; updateContact(int index, Contact contact) <span class="k">async</span> {
+  <span class="k">await</span> _box.putAt(index, contact);
+  getContacts();
+}
+
+<span class="c">// DELETE: remove the contact at the given index, then refresh the list.</span>
+<span class="k">Future</span>&lt;<span class="k">void</span>&gt; deleteContact(int index) <span class="k">async</span> {
+  <span class="k">await</span> _box.deleteAt(index);
+  getContacts();
+}</code></pre></div>
+</div>
+</div>
+<div class="stack stack--cards">
+<article class="card card--what" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">⚙️</span>
+    <h3>الكود ده بيعمل إيه؟</h3>
+    <span class="card__tag">الوظيفة</span>
+  </header>
+  <div class="card__body"><ul><li>updateContact(index, contact): بتحط Contact جديد مكان القديم في نفس الـ index باستخدام box.putAt. يعني بنمسك الخانة رقم كذا ونبدل محتواها.</li><li>deleteContact(index): بتمسح السجل اللي في الـ index ده خالص باستخدام box.deleteAt.</li><li>الاتنين بيندهوا getContacts() في الآخر، فالقايمة على الشاشة بتتحدث لوحدها، من غير سطر setState واحد.</li><li>ليه بنشتغل بالـ index؟ لأن box.add بترقم السجلات بالترتيب، فالترتيب اللي انت شايفه في القايمة هو نفس ترتيب التخزين جوه الصندوق.</li><li>جرب بنفسك: عدل رقم تليفون من شاشة التفاصيل، وارجع للرئيسية، هتلاقي الرقم اتغير في القايمة على طول.</li></ul></div>
+</article>
+<article class="card card--line" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔬</span>
+    <h3>سطر بسطر في أهم الأسطر</h3>
+    <span class="card__tag">سطر بسطر</span>
+  </header>
+  <div class="card__body"><table class="lines"><tbody><tr><td class="lc"><code>Future&lt;void&gt; updateContact(int index, Contact contact)</code></td><td>التعديل: بناخد رقم السجل (index) وجهة الاتصال الجديدة، ونحطها مكان القديمة في نفس الخانة. مفيش إضافة ولا مسح، استبدال في نفس المكان.</td></tr><tr><td class="lc"><code>await _box.putAt(index, contact)</code></td><td>putAt معناها: حط القيمة دي في الخانة رقم index. الخانة موجودة أصلًا، فالقديم بينشال والجديد يحط مكانه. الرقم نفسه مبيتغيرش.</td></tr><tr><td class="lc"><code>Future&lt;void&gt; deleteContact(int index)</code></td><td>الحذف: بتمسح السجل اللي في الخانة دي خالص من الصندوق. اللي بعده بيتزحلق مكانه، فالأرقام بتتظبط لوحدها.</td></tr><tr><td class="lc"><code>await _box.deleteAt(index)</code></td><td>deleteAt بتمسح من قاعدة البيانات نفسها مش من الشاشة بس. يعني لو قفلت التطبيق وفتحته، المحذوف مش هيرجع أبدًا.</td></tr><tr><td class="lc"><code>getContacts() في آخر الدالتين</code></td><td>بعد أي تعديل أو حذف، بنعيد قراية كل حاجة من الصندوق وننادي notifyListeners(). النتيجة: الشاشة بتتحدث في نفس اللحظة من غير سطر setState واحد.</td></tr></tbody></table></div>
+</article>
+<article class="card card--why" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">💡</span>
+    <h3>ليه بالشكل ده؟</h3>
+    <span class="card__tag">ليه كده</span>
+  </header>
+  <div class="card__body"><ul><li>ليه بنشتغل بالـ index مش بـ id؟ لأن Hive بيرقم السجلات تلقائي بالترتيب، والقايمة اللي بنعرضها بنفس الترتيب، فرقم العنصر في القايمة هو رقم خانته في الصندوق. بسيط ومباشر.</li><li>ليه await قبل التحديث؟ عشان متعملش تحديث للشاشة قبل ما العملية تخلص فعلًا في قاعدة البيانات. لو التخزين فشل، الشاشة متكدبش على المستخدم.</li><li>ليه مفيش تأكيد قبل الحذف؟ عشان التصميم المتفق عليه بسيط والدكتور طالب كده، وفي المشاريع الحقيقية ممكن تضيف دايالوج تأكيد بسطرين زيادة.</li></ul></div>
+</article>
+<article class="card card--links" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔗</span>
+    <h3>مرتبط بإيه في المشروع؟</h3>
+    <span class="card__tag">الروابط</span>
+  </header>
+  <div class="card__body"><ul><li>الدالتين دول جزء من نفس ملف ملك (شاشة 3)، والقايمة اللي بتحدثوها هي اللي اسماعيل بيعرضها (شاشة 5).</li><li>روضه بتنده deleteContact من زرار الحذف الأحمر في شاشة التفاصيل (شاشة 7).</li><li>رقيه بتنده updateContact لما تكون في وضع التعديل (شاشة 6).</li></ul></div>
+</article>
+</div>
+<figure class="quote" data-reveal>
+  <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+  <blockquote class="quote__text" dir="ltr">&ldquo;No more half measures.&rdquo;</blockquote>
+  <figcaption>Mike Ehrmantraut</figcaption>
+</figure>
+<nav class="pager" aria-label="التنقل بين الشاشات">
+      <a class="pager__link pager__link--prev" href="#ch3"><span class="pager__arrow">←</span><span class="pager__label">الشاشة اللي قبلها</span></a>
+      <a class="pager__link pager__link--next" href="#ch5"><span class="pager__label">الشاشة اللي بعدها</span><span class="pager__arrow">←</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5" data-accent="5" data-num="05">
+  <div class="chapter__grid">
+    <aside class="chapter__rail" aria-hidden="true">
+      <span class="chapter__num" data-count="5">05</span>
+      <span class="chapter__rule"></span>
+      <span class="chapter__of">/ 08</span>
+    </aside>
+    <div class="chapter__col">
+      <header class="chapter__head" data-reveal>
+        <span class="chip">شاشة 5 من 8</span>
+        <h2 class="chapter__name" data-split>اسماعيل</h2>
+        <p class="chapter__topic">الشاشة الرئيسية لجهات الاتصال<span class="topic-en" dir="ltr">Contacts Home Screen</span></p>
+        <p class="chapter__files">الملفات: <code dir="ltr">lib/screens/contacts_home_screen.dart</code></p>
+      </header>
+      <p class="chapter__intro" data-reveal>دي أول شاشة بتقابل المستخدم: قايمة بكل جهات الاتصال المحفوظة، ومنها بتقدر تروح لأي حتة في التطبيق.</p>
+<figure class="shot" data-reveal>
+  <div class="shot__frame">
+    <div class="shot__notch"></div>
+    <img src="assets/ismail-ui.png" alt="لقطة شاشة اسماعيل من التطبيق مع تعليمات" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="shot__cap">لقطة حقيقية من التطبيق متعلّم عليها: كل مربع ملوّن بيربط جزء من الشاشة بالكود اللي بيعمله.</figcaption>
+</figure>
+<div class="stack stack--code">
+<div class="code" data-reveal>
+  <div class="code__head">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__path">lib/screens/contacts_home_screen.dart</span>
+    <button class="code__copy" type="button" aria-label="نسخ الكود">نسخ</button>
+  </div>
+  <div class="code__scroll"><pre dir="ltr"><code><span class="k">import</span> <span class="s">&#x27;package:flutter/material.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;package:provider/provider.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;../providers/contact_provider.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;add_edit_contact_screen.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;contact_details_screen.dart&#x27;</span>;
+
+<span class="k">class</span> ContactsHomeScreen <span class="k">extends</span> StatelessWidget {
+  <span class="k">const</span> ContactsHomeScreen({<span class="k">super</span>.key});
+
+  @<span class="k">override</span>
+  <span class="k">Widget</span> <span class="k">build</span>(BuildContext context) {
+    <span class="k">final</span> provider = context.watch&lt;ContactProvider&gt;();
+    <span class="k">final</span> contacts = provider.contacts;
+
+    <span class="k">return</span> Scaffold(
+      appBar: AppBar(title: <span class="k">const</span> Text(<span class="s">&#x27;Contacts&#x27;</span>)),
+      body: contacts.isEmpty
+          ? <span class="k">const</span> Center(child: Text(<span class="s">&#x27;No contacts yet. Tap + to add one.&#x27;</span>))
+          : ListView.builder(
+              padding: <span class="k">const</span> EdgeInsets.all(8),
+              itemCount: contacts.length,
+              itemBuilder: (context, index) {
+                <span class="k">final</span> contact = contacts[index];
+                <span class="k">return</span> Card(
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      child: Text(
+                        contact.name.isEmpty ? <span class="s">&#x27;?&#x27;</span> : contact.name[0].toUpperCase(),
+                      ),
+                    ),
+                    title: Text(contact.name),
+                    subtitle: Text(contact.phone),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =&gt; ContactDetailsScreen(index: index),
+                        ),
+                      );
+                    },
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: <span class="k">const</span> Icon(Icons.edit),
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =&gt; AddEditContactScreen(
+                                  index: index,
+                                  contact: contact,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        IconButton(
+                          icon: <span class="k">const</span> Icon(Icons.delete, color: Colors.red),
+                          onPressed: () {
+                            context.read&lt;ContactProvider&gt;().deleteContact(index);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) =&gt; <span class="k">const</span> AddEditContactScreen(),
+            ),
+          );
+        },
+        child: <span class="k">const</span> Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre></div>
+</div>
+</div>
+<div class="stack stack--cards">
+<article class="card card--what" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">⚙️</span>
+    <h3>الكود ده بيعمل إيه؟</h3>
+    <span class="card__tag">الوظيفة</span>
+  </header>
+  <div class="card__body"><ul><li>الشاشة StatelessWidget لأنها مش بتخزن أي حالة بنفسها، كل البيانات جاية جاهزة من الـ Provider.</li><li>context.watch&lt;ContactProvider&gt;(): بيخلي الشاشة تعيد بناء نفسها أوتوماتيك كل ما قايمة جهات الاتصال تتغير.</li><li>لو القايمة فاضية، بنعرض رسالة لطيفة: No contacts yet. Tap + to add one، بدل شاشة بيضا مفيش فيها حاجة.</li><li>ListView.builder بيعمل Card لكل جهة اتصال: دائرة فيها أول حرف من الاسم، وبعدين الاسم، وتحته رقم التليفون.</li><li>الضغط على الكارت بيفتح شاشة التفاصيل. أيقونة القلم بتفتح التعديل. أيقونة السلة الحمرا بتمسح جهة الاتصال فورًا.</li><li>زرار + العائم (FloatingActionButton) بيفتح شاشة الإضافة، وده الزرار الأساسي في الشاشة.</li></ul></div>
+</article>
+<article class="card card--line" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔬</span>
+    <h3>سطر بسطر في أهم الأسطر</h3>
+    <span class="card__tag">سطر بسطر</span>
+  </header>
+  <div class="card__body"><table class="lines"><tbody><tr><td class="lc"><code>class ContactsHomeScreen extends StatelessWidget</code></td><td>الشاشة دي Stateless لأنها مش بتفتكر أي حاجة بنفسها. كل البيانات عايشة في الـ Provider، فمفيش حالة محلية محتاجة setState.</td></tr><tr><td class="lc"><code>final provider = context.watch&lt;ContactProvider&gt;()</code></td><td>أهم سطر في الشاشة: watch معناها اسمع الـ Provider. أول ما notifyListeners() تتنده من أي حتة، الشاشة دي تعيد بناء نفسها بالبيانات الجديدة أوتوماتيك.</td></tr><tr><td class="lc"><code>body: contacts.isEmpty ? ... : ListView.builder(...)</code></td><td>لو مفيش جهات اتصال بنعرض رسالة ودية بدل الفراغ، ولو فيه، بنبني القايمة. المعامل ? : ده اختصار if/else جوه الواجهة نفسها.</td></tr><tr><td class="lc"><code>ListView.builder(itemCount: contacts.length, ...)</code></td><td>بيبني عناصر القايمة واحد واحد حسب العدد. builder مش بيرسم كل حاجة مرة واحدة، بيرسم اللي ظاهر على الشاشة بس، فالقايمة سريعة مهما كبرت.</td></tr><tr><td class="lc"><code>leading: CircleAvatar(child: Text(contact.name[0]))</code></td><td>أول حاجة في السطر: دايرة فيها أول حرف من اسم جهة الاتصال. لمسة شكل حلوة من غير أي مكتبة صور.</td></tr><tr><td class="lc"><code>trailing: Row(children: [IconButton(edit), IconButton(delete)])</code></td><td>على طرف السطر زرارين: القلم يفتح التعديل، والسلة الحمرا بتمسح على طول من خلال context.read&lt;ContactProvider&gt;().deleteContact(index).</td></tr><tr><td class="lc"><code>floatingActionButton: FloatingActionButton(... Icons.add)</code></td><td>الزرار العائم + بيفتح شاشة رقيه (شاشة 6) بـ Navigator.push عشان تضيف جهة اتصال جديدة.</td></tr></tbody></table></div>
+</article>
+<article class="card card--why" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">💡</span>
+    <h3>ليه بالشكل ده؟</h3>
+    <span class="card__tag">ليه كده</span>
+  </header>
+  <div class="card__body"><ul><li>ليه watch هنا وread في زرار الحذف؟ watch للعرض (عايزين إعادة بناء مع كل تغيير)، read للأوامر (بننفذ عملية مرة واحدة، مش محتاجين نسمع التغييرات).</li><li>ليه StatelessWidget؟ عشان مفيش أي بيانات متغيرة محلية. أقل نوع ودجت ممكن، وده بيخلي الشاشة بسيطة وسريعة وسهلة الفهم.</li><li>ليه Card وListTile؟ عشان دي ودجتس جاهزة من Material بتديك ترتيب محترم (أيقونة، عنوان، سطر تحته، أزرار) من غير ما تبنيه بإيدك.</li></ul></div>
+</article>
+<article class="card card--links" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔗</span>
+    <h3>مرتبط بإيه في المشروع؟</h3>
+    <span class="card__tag">الروابط</span>
+  </header>
+  <div class="card__body"><ul><li>القايمة المعروضة هنا هي contacts اللي ملك بتحافظ عليها (شاشة 3)، والحذف بيتم بدالة صديق (شاشة 4).</li><li>الضغط على أي كارت بيفتح شاشة روضه للتفاصيل (شاشة 7)، وزرار + بيفتح شاشة رقيه للإضافة (شاشة 6).</li><li>الشاشة دي هي home المكتوبة في main.dart اللي مصطفى شرحه (شاشة 1).</li></ul></div>
+</article>
+</div>
+<figure class="quote" data-reveal>
+  <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+  <blockquote class="quote__text" dir="ltr">&ldquo;Well begun is half done.&rdquo;</blockquote>
+  <figcaption>Aristotle</figcaption>
+</figure>
+<nav class="pager" aria-label="التنقل بين الشاشات">
+      <a class="pager__link pager__link--prev" href="#ch4"><span class="pager__arrow">←</span><span class="pager__label">الشاشة اللي قبلها</span></a>
+      <a class="pager__link pager__link--next" href="#ch6"><span class="pager__label">الشاشة اللي بعدها</span><span class="pager__arrow">←</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6" data-accent="6" data-num="06">
+  <div class="chapter__grid">
+    <aside class="chapter__rail" aria-hidden="true">
+      <span class="chapter__num" data-count="6">06</span>
+      <span class="chapter__rule"></span>
+      <span class="chapter__of">/ 08</span>
+    </aside>
+    <div class="chapter__col">
+      <header class="chapter__head" data-reveal>
+        <span class="chip">شاشة 6 من 8</span>
+        <h2 class="chapter__name" data-split>رقيه</h2>
+        <p class="chapter__topic">شاشة إضافة وتعديل جهة اتصال<span class="topic-en" dir="ltr">Add / Edit Contact Screen</span></p>
+        <p class="chapter__files">الملفات: <code dir="ltr">lib/screens/add_edit_contact_screen.dart</code></p>
+      </header>
+      <p class="chapter__intro" data-reveal>شاشة واحدة شاطرة بتعمل حاجتين: تضيف جهة اتصال جديدة، أو تعدل واحدة موجودة. نفس الفورم، نفس الزرار، الفرق بس في البيانات اللي بتتعرض أول ما تفتح.</p>
+<figure class="shot" data-reveal>
+  <div class="shot__frame">
+    <div class="shot__notch"></div>
+    <img src="assets/roqaya-ui.png" alt="لقطة شاشة رقيه من التطبيق مع تعليمات" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="shot__cap">لقطة حقيقية من التطبيق متعلّم عليها: كل مربع ملوّن بيربط جزء من الشاشة بالكود اللي بيعمله.</figcaption>
+</figure>
+<div class="stack stack--code">
+<div class="code" data-reveal>
+  <div class="code__head">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__path">lib/screens/add_edit_contact_screen.dart</span>
+    <button class="code__copy" type="button" aria-label="نسخ الكود">نسخ</button>
+  </div>
+  <div class="code__scroll"><pre dir="ltr"><code><span class="k">import</span> <span class="s">&#x27;package:flutter/material.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;package:provider/provider.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;../models/contact.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;../providers/contact_provider.dart&#x27;</span>;
+
+<span class="k">class</span> AddEditContactScreen <span class="k">extends</span> StatefulWidget {
+  <span class="k">final</span> int? index;
+  <span class="k">final</span> Contact? contact;
+
+  <span class="k">const</span> AddEditContactScreen({<span class="k">super</span>.key, <span class="k">this</span>.index, <span class="k">this</span>.contact});
+
+  @<span class="k">override</span>
+  State&lt;AddEditContactScreen&gt; createState() =&gt; _AddEditContactScreenState();
+}
+
+<span class="k">class</span> _AddEditContactScreenState <span class="k">extends</span> State&lt;AddEditContactScreen&gt; {
+  <span class="k">final</span> nameController = TextEditingController();
+  <span class="k">final</span> phoneController = TextEditingController();
+  <span class="k">final</span> emailController = TextEditingController();
+  <span class="k">final</span> addressController = TextEditingController();
+
+  bool <span class="k">get</span> isEditing =&gt; widget.contact != <span class="k">null</span>;
+
+  @<span class="k">override</span>
+  <span class="k">void</span> initState() {
+    <span class="k">super</span>.initState();
+    <span class="c">// When editing, fill the fields with the existing contact data.</span>
+    <span class="k">if</span> (isEditing) {
+      nameController.text = widget.contact!.name;
+      phoneController.text = widget.contact!.phone;
+      emailController.text = widget.contact!.email;
+      addressController.text = widget.contact!.address;
+    }
+  }
+
+  @<span class="k">override</span>
+  <span class="k">void</span> dispose() {
+    nameController.dispose();
+    phoneController.dispose();
+    emailController.dispose();
+    addressController.dispose();
+    <span class="k">super</span>.dispose();
+  }
+
+  <span class="k">void</span> saveContact() {
+    <span class="k">final</span> name = nameController.text.trim();
+
+    <span class="c">// Simple validation: the name must not be empty.</span>
+    <span class="k">if</span> (name.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        <span class="k">const</span> SnackBar(content: Text(<span class="s">&#x27;Please enter a name&#x27;</span>)),
+      );
+      <span class="k">return</span>;
+    }
+
+    <span class="k">final</span> contact = Contact(
+      name: name,
+      phone: phoneController.text.trim(),
+      email: emailController.text.trim(),
+      address: addressController.text.trim(),
+    );
+
+    <span class="k">final</span> provider = context.read&lt;ContactProvider&gt;();
+    <span class="k">if</span> (isEditing) {
+      provider.updateContact(widget.index!, contact);
+    } <span class="k">else</span> {
+      provider.addContact(contact);
+    }
+    Navigator.pop(context);
+  }
+
+  @<span class="k">override</span>
+  <span class="k">Widget</span> <span class="k">build</span>(BuildContext context) {
+    <span class="k">return</span> Scaffold(
+      appBar: AppBar(title: Text(isEditing ? <span class="s">&#x27;Edit Contact&#x27;</span> : <span class="s">&#x27;Add Contact&#x27;</span>)),
+      body: SingleChildScrollView(
+        padding: <span class="k">const</span> EdgeInsets.all(16),
+        child: Column(
+          children: [
+            TextField(
+              controller: nameController,
+              decoration: <span class="k">const</span> InputDecoration(
+                labelText: <span class="s">&#x27;Name&#x27;</span>,
+                prefixIcon: Icon(Icons.person),
+                border: OutlineInputBorder(),
+              ),
+            ),
+            <span class="k">const</span> SizedBox(height: 16),
+            TextField(
+              controller: phoneController,
+              keyboardType: TextInputType.phone,
+              decoration: <span class="k">const</span> InputDecoration(
+                labelText: <span class="s">&#x27;Phone&#x27;</span>,
+                prefixIcon: Icon(Icons.phone),
+                border: OutlineInputBorder(),
+              ),
+            ),
+            <span class="k">const</span> SizedBox(height: 16),
+            TextField(
+              controller: emailController,
+              keyboardType: TextInputType.emailAddress,
+              decoration: <span class="k">const</span> InputDecoration(
+                labelText: <span class="s">&#x27;Email&#x27;</span>,
+                prefixIcon: Icon(Icons.email),
+                border: OutlineInputBorder(),
+              ),
+            ),
+            <span class="k">const</span> SizedBox(height: 16),
+            TextField(
+              controller: addressController,
+              decoration: <span class="k">const</span> InputDecoration(
+                labelText: <span class="s">&#x27;Address&#x27;</span>,
+                prefixIcon: Icon(Icons.location_on),
+                border: OutlineInputBorder(),
+              ),
+            ),
+            <span class="k">const</span> SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: saveContact,
+                icon: <span class="k">const</span> Icon(Icons.save),
+                label: <span class="k">const</span> Text(<span class="s">&#x27;Save&#x27;</span>),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre></div>
+</div>
+</div>
+<div class="stack stack--cards">
+<article class="card card--what" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">⚙️</span>
+    <h3>الكود ده بيعمل إيه؟</h3>
+    <span class="card__tag">الوظيفة</span>
+  </header>
+  <div class="card__body"><ul><li>الشاشة StatefulWidget لأنها بتملك 4 حاجات من نوع TextEditingController، واحد لكل خانة: الاسم والتليفون والإيميل والعنوان.</li><li>isEditing: لو الشاشة اتفتحت وجهالها contact يبقى إحنا في وضع تعديل، لو لأ يبقى إضافة. وبناءً عليه عنوان الشاشة بيتغير.</li><li>في initState: لو إحنا في وضع التعديل، بنملى الخانات الأربعة بالبيانات القديمة على طول.</li><li>في dispose: بنقفل الـ controllers عشان منسيبش حاجة شغالة في الذاكرة ببلاش. دي عادة مهمة جدًا في فلاتر.</li><li>زرار Save بيجمع النصوص من الـ controllers ويعمل Contact جديد، وبعدين: addContact لو إضافة، أو updateContact لو تعديل.</li><li>في الآخر Navigator.pop بيرجعنا للشاشة اللي كنا عليها قبلها.</li></ul></div>
+</article>
+<article class="card card--line" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔬</span>
+    <h3>سطر بسطر في أهم الأسطر</h3>
+    <span class="card__tag">سطر بسطر</span>
+  </header>
+  <div class="card__body"><table class="lines"><tbody><tr><td class="lc"><code>class AddEditContactScreen extends StatefulWidget</code></td><td>الشاشة دي Stateful لأنها بتملك خانات إدخال بتتغير مع كل حرف بيكتبه المستخدم، وده محتاج TextEditingController يفضل عايش مع الشاشة.</td></tr><tr><td class="lc"><code>final nameController = TextEditingController()</code></td><td>كنترولر لكل خانة: بيمسك النص اللي المستخدم بيكتبه، وبنقدر نقراه أو نغيره برمجيًا في أي وقت. عندنا 4: الاسم والتليفون والإيميل والعنوان.</td></tr><tr><td class="lc"><code>bool get isEditing =&gt; widget.contact != null</code></td><td>الفكرة الذكية في الشاشة: لو اتبعتلها جهة اتصال يبقى إحنا بنعدل، لو لأ يبقى بنضيف. سطر واحد بيحدد هوية الشاشة كلها.</td></tr><tr><td class="lc"><code>void initState() { ... nameController.text = widget.contact!.name; }</code></td><td>أول ما الشاشة تتفتح في وضع التعديل، بنملى الخانات بالبيانات القديمة على طول، فالمستخدم يلاقي كل حاجة جاهزة يعدل فيها.</td></tr><tr><td class="lc"><code>void dispose() { nameController.dispose(); ... }</code></td><td>لما الشاشة بتتقفل، بنقفل الكنترولرز واحد واحد عشان نحرر الذاكرة. نسيان dispose من أكتر حاجات اللي بتعمل memory leak في فلاتر.</td></tr><tr><td class="lc"><code>TextField(controller: nameController, decoration: InputDecoration(...))</code></td><td>كل خانة إدخال مربوطة بالكنترولر بتاعها، وليها label وأيقونة. خانة التليفون بتفتح كيبورد أرقام وخانة الإيميل كيبورد فيه @.</td></tr><tr><td class="lc"><code>FilledButton.icon(onPressed: saveContact, label: Text(&#x27;Save&#x27;))</code></td><td>زرار الحفظ: بيجمع النصوص من الكنترولرز، بيتأكد إن الاسم مش فاضي (وده شرح حسين في شاشة 8)، وبعدين يضيف أو يعدل حسب الوضع.</td></tr></tbody></table></div>
+</article>
+<article class="card card--why" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">💡</span>
+    <h3>ليه بالشكل ده؟</h3>
+    <span class="card__tag">ليه كده</span>
+  </header>
+  <div class="card__body"><ul><li>ليه شاشة واحدة للإضافة والتعديل؟ عشان الفورم واحد بالظبط في الحالتين. شاشتين منفصلتين كان هيبقى نسخ ولصق لنفس الكود، وأي تعديل هيتعمل مرتين.</li><li>ليه StatefulWidget؟ لأن الكنترولرز لازم تتعمل مرة وتعيش مع الشاشة وتتقفل معاها. Stateless ميعرفش يملك حاجة زي كده.</li><li>ليه بنعمل trim() لكل نص؟ عشان المسافات الفاضية من أول وآخر الكلام متهملش قاعدة البيانات بقيم شكلها وحش ومبتعملش معنى.</li></ul></div>
+</article>
+<article class="card card--links" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔗</span>
+    <h3>مرتبط بإيه في المشروع؟</h3>
+    <span class="card__tag">الروابط</span>
+  </header>
+  <div class="card__body"><ul><li>الشاشة دي بتنده addContact بتاع ملك (شاشة 3) لو إضافة، وupdateContact بتاع صديق (شاشة 4) لو تعديل.</li><li>اسماعيل بيفتحها بزرار + من الرئيسية (شاشة 5)، وروضه بتوصلها بزرار Edit من التفاصيل (شاشة 7).</li><li>حسين شرح دالة saveContact نفسها والتحقق اللي جواها بالتفصيل (شاشة 8).</li></ul></div>
+</article>
+</div>
+<figure class="quote" data-reveal>
+  <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+  <blockquote class="quote__text" dir="ltr">&ldquo;As you start to walk on the way, the way appears.&rdquo;</blockquote>
+  <figcaption>Rumi</figcaption>
+</figure>
+<nav class="pager" aria-label="التنقل بين الشاشات">
+      <a class="pager__link pager__link--prev" href="#ch5"><span class="pager__arrow">←</span><span class="pager__label">الشاشة اللي قبلها</span></a>
+      <a class="pager__link pager__link--next" href="#ch7"><span class="pager__label">الشاشة اللي بعدها</span><span class="pager__arrow">←</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7" data-accent="7" data-num="07">
+  <div class="chapter__grid">
+    <aside class="chapter__rail" aria-hidden="true">
+      <span class="chapter__num" data-count="7">07</span>
+      <span class="chapter__rule"></span>
+      <span class="chapter__of">/ 08</span>
+    </aside>
+    <div class="chapter__col">
+      <header class="chapter__head" data-reveal>
+        <span class="chip">شاشة 7 من 8</span>
+        <h2 class="chapter__name" data-split>روضه</h2>
+        <p class="chapter__topic">شاشة تفاصيل جهة الاتصال<span class="topic-en" dir="ltr">Contact Details Screen</span></p>
+        <p class="chapter__files">الملفات: <code dir="ltr">lib/screens/contact_details_screen.dart</code></p>
+      </header>
+      <p class="chapter__intro" data-reveal>شاشة التفاصيل بتعرض كل بيانات جهة الاتصال في صفحة واحدة مرتبة: الاسم والتليفون والإيميل والعنوان، ومنها تقدر تعدل أو تمسح.</p>
+<figure class="shot" data-reveal>
+  <div class="shot__frame">
+    <div class="shot__notch"></div>
+    <img src="assets/rawda-ui.png" alt="لقطة شاشة روضه من التطبيق مع تعليمات" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="shot__cap">لقطة حقيقية من التطبيق متعلّم عليها: كل مربع ملوّن بيربط جزء من الشاشة بالكود اللي بيعمله.</figcaption>
+</figure>
+<div class="stack stack--code">
+<div class="code" data-reveal>
+  <div class="code__head">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__path">lib/screens/contact_details_screen.dart</span>
+    <button class="code__copy" type="button" aria-label="نسخ الكود">نسخ</button>
+  </div>
+  <div class="code__scroll"><pre dir="ltr"><code><span class="k">import</span> <span class="s">&#x27;package:flutter/material.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;package:provider/provider.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;../providers/contact_provider.dart&#x27;</span>;
+<span class="k">import</span> <span class="s">&#x27;add_edit_contact_screen.dart&#x27;</span>;
+
+<span class="k">class</span> ContactDetailsScreen <span class="k">extends</span> StatelessWidget {
+  <span class="k">final</span> int index;
+
+  <span class="k">const</span> ContactDetailsScreen({<span class="k">super</span>.key, <span class="k">required</span> <span class="k">this</span>.index});
+
+  @<span class="k">override</span>
+  <span class="k">Widget</span> <span class="k">build</span>(BuildContext context) {
+    <span class="k">final</span> provider = context.watch&lt;ContactProvider&gt;();
+
+    <span class="c">// Safety: if the contact was deleted, there is nothing to show.</span>
+    <span class="k">if</span> (index &gt;= provider.contacts.length) {
+      <span class="k">return</span> <span class="k">const</span> Scaffold(body: SizedBox());
+    }
+    <span class="k">final</span> contact = provider.contacts[index];
+
+    <span class="k">return</span> Scaffold(
+      appBar: AppBar(title: <span class="k">const</span> Text(<span class="s">&#x27;Contact Details&#x27;</span>)),
+      body: SingleChildScrollView(
+        padding: <span class="k">const</span> EdgeInsets.all(16),
+        child: Column(
+          children: [
+            CircleAvatar(
+              radius: 40,
+              child: Text(
+                contact.name.isEmpty ? <span class="s">&#x27;?&#x27;</span> : contact.name[0].toUpperCase(),
+                style: <span class="k">const</span> TextStyle(fontSize: 32),
+              ),
+            ),
+            <span class="k">const</span> SizedBox(height: 16),
+            Text(
+              contact.name,
+              style: <span class="k">const</span> TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            <span class="k">const</span> SizedBox(height: 24),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: <span class="k">const</span> Icon(Icons.phone),
+                    title: <span class="k">const</span> Text(<span class="s">&#x27;Phone&#x27;</span>),
+                    subtitle: Text(contact.phone),
+                  ),
+                  <span class="k">const</span> Divider(height: 1),
+                  ListTile(
+                    leading: <span class="k">const</span> Icon(Icons.email),
+                    title: <span class="k">const</span> Text(<span class="s">&#x27;Email&#x27;</span>),
+                    subtitle: Text(contact.email),
+                  ),
+                  <span class="k">const</span> Divider(height: 1),
+                  ListTile(
+                    leading: <span class="k">const</span> Icon(Icons.location_on),
+                    title: <span class="k">const</span> Text(<span class="s">&#x27;Address&#x27;</span>),
+                    subtitle: Text(contact.address),
+                  ),
+                ],
+              ),
+            ),
+            <span class="k">const</span> SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =&gt; AddEditContactScreen(
+                            index: index,
+                            contact: contact,
+                          ),
+                        ),
+                      );
+                    },
+                    icon: <span class="k">const</span> Icon(Icons.edit),
+                    label: <span class="k">const</span> Text(<span class="s">&#x27;Edit&#x27;</span>),
+                  ),
+                ),
+                <span class="k">const</span> SizedBox(width: 16),
+                Expanded(
+                  child: FilledButton.icon(
+                    style: FilledButton.styleFrom(backgroundColor: Colors.red),
+                    onPressed: () {
+                      <span class="c">// Pop first so the list can shrink safely, then delete.</span>
+                      <span class="k">final</span> p = context.read&lt;ContactProvider&gt;();
+                      Navigator.pop(context);
+                      p.deleteContact(index);
+                    },
+                    icon: <span class="k">const</span> Icon(Icons.delete),
+                    label: <span class="k">const</span> Text(<span class="s">&#x27;Delete&#x27;</span>),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre></div>
+</div>
+</div>
+<div class="stack stack--cards">
+<article class="card card--what" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">⚙️</span>
+    <h3>الكود ده بيعمل إيه؟</h3>
+    <span class="card__tag">الوظيفة</span>
+  </header>
+  <div class="card__body"><ul><li>الشاشة بتستقبل index بتاع جهة الاتصال، وبتقرا البيانات من الـ Provider بـ context.watch، فأي تعديل بيظهر فيها لحظيًا.</li><li>في سطر حماية مهم في الأول: لو الـ index بقى أكبر من طول القايمة (يعني جهة الاتصال اتمسحت)، بنعرض شاشة فاضية بدل ما التطبيق يقع بـ error.</li><li>دائرة كبيرة فيها أول حرف من الاسم، وتحتها الاسم بخط عريض، وبعدين كارت فيه 3 سطور: التليفون والإيميل والعنوان، كل سطر بأيقونته.</li><li>زرار Edit بيفتح شاشة التعديل وبيودي معاه نفس البيانات والـ index.</li><li>زرار Delete الأحمر بيعمل حركة ذكية: بيرجع للشاشة الرئيسية الأول، وبعدين بيمسح. كده مستحيل نعرض تفاصيل جهة اتصال اتمسحت.</li><li>الشاشة كلها جوه SingleChildScrollView، عشان لو الموبايل شاشته صغيرة المحتوى ينزل تحت براحته من غير ما يتقطع.</li></ul></div>
+</article>
+<article class="card card--line" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔬</span>
+    <h3>سطر بسطر في أهم الأسطر</h3>
+    <span class="card__tag">سطر بسطر</span>
+  </header>
+  <div class="card__body"><table class="lines"><tbody><tr><td class="lc"><code>final provider = context.watch&lt;ContactProvider&gt;()</code></td><td>زي الشاشة الرئيسية: بنسمع الـ Provider. أي تعديل بيحصل وأنت واقف في التفاصيل بيظهر قدامك في نفس اللحظة.</td></tr><tr><td class="lc"><code>if (index &gt;= provider.contacts.length) return const Scaffold()</code></td><td>سطر الحماية: لو جهة الاتصال اتمسحت والشاشة لسه مفتوحة، بنعرض صفحة فاضية بدل ما التطبيق يقع بخطأ index out of range. تفصيلة صغيرة بتحمي التطبيق كله.</td></tr><tr><td class="lc"><code>CircleAvatar(radius: 40, child: Text(contact.name[0]))</code></td><td>دايرة كبيرة فيها أول حرف من الاسم، زي الرئيسية بس أكبر. هوية بصرية موحدة من غير صور.</td></tr><tr><td class="lc"><code>Card(child: Column(children: [ListTile(phone), ListTile(email), ListTile(address)]))</code></td><td>كارت مرتب فيه 3 سطور، كل سطر ListTile: أيقونة، عنوان صغير، والقيمة تحته. بين كل سطر والتاني Divider رفيع.</td></tr><tr><td class="lc"><code>FilledButton.icon(onPressed: () { Navigator.push(... AddEditContactScreen(index, contact)); }, label: Text(&#x27;Edit&#x27;))</code></td><td>زرار التعديل بيفتح شاشة رقيه ويبعتلها نفس جهة الاتصال ورقمه، عشان تفتح في وضع التعديل والبيانات متملية جاهزة.</td></tr><tr><td class="lc"><code>onPressed: () { Navigator.pop(context); context.read&lt;ContactProvider&gt;().deleteContact(index); }</code></td><td>زرار الحذف الأحمر بيتحرك بترتيب ذكي: يرجع للشاشة اللي قبلها الأول (pop)، وبعدين يمسح. كده مستحيل تبقى واقف في تفاصيل جهة اتصال اتمسحت.</td></tr></tbody></table></div>
+</article>
+<article class="card card--why" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">💡</span>
+    <h3>ليه بالشكل ده؟</h3>
+    <span class="card__tag">ليه كده</span>
+  </header>
+  <div class="card__body"><ul><li>ليه بنبعت الـ index مش جهة الاتصال نفسها؟ عشان الشاشة بتقرا أحدث نسخة من الـ Provider دايمًا. لو خزنا نسخة قديمة، أي تعديل من حتة تانية مش هيظهر.</li><li>ليه الـ pop قبل الـ delete؟ عشان لو مسحنا الأول، سطر الحماية هيشتغل ويعرض صفحة فاضية للحظة وده شكله وحش. الرجوع الأول بيضمن انتقال نضيف.</li><li>ليه SingleChildScrollView؟ عشان لو العنوان طويل أو الشاشة صغيرة، المحتوى ينزل بالسكرول بدل ما يتقطع ويعمل overflow أصفر وأسود.</li></ul></div>
+</article>
+<article class="card card--links" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔗</span>
+    <h3>مرتبط بإيه في المشروع؟</h3>
+    <span class="card__tag">الروابط</span>
+  </header>
+  <div class="card__body"><ul><li>البيانات المعروضة هنا جاية من نفس قايمة ملك (شاشة 3) اللي اسماعيل بيعرضها (شاشة 5).</li><li>زرار Edit بيفتح شاشة رقيه في وضع التعديل (شاشة 6).</li><li>زرار Delete بينفذ دالة صديق deleteContact (شاشة 4).</li></ul></div>
+</article>
+</div>
+<figure class="quote" data-reveal>
+  <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+  <blockquote class="quote__text" dir="ltr">&ldquo;And perhaps the saddest thing about time is that it takes away the little things that once made the world feel whole.&rdquo;</blockquote>
+  <figcaption>Alfred Tennyson</figcaption>
+</figure>
+<nav class="pager" aria-label="التنقل بين الشاشات">
+      <a class="pager__link pager__link--prev" href="#ch6"><span class="pager__arrow">←</span><span class="pager__label">الشاشة اللي قبلها</span></a>
+      <a class="pager__link pager__link--next" href="#ch8"><span class="pager__label">الشاشة اللي بعدها</span><span class="pager__arrow">←</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8" data-accent="8" data-num="08">
+  <div class="chapter__grid">
+    <aside class="chapter__rail" aria-hidden="true">
+      <span class="chapter__num" data-count="8">08</span>
+      <span class="chapter__rule"></span>
+      <span class="chapter__of">/ 08</span>
+    </aside>
+    <div class="chapter__col">
+      <header class="chapter__head" data-reveal>
+        <span class="chip">شاشة 8 من 8</span>
+        <h2 class="chapter__name" data-split>حسين</h2>
+        <p class="chapter__topic">التحقق من البيانات وربط الواجهة ببعضها<span class="topic-en" dir="ltr">Contact Form Validation &amp; UI Integration</span></p>
+        <p class="chapter__files">الملفات: <code dir="ltr">أجزاء من add_edit_contact_screen.dart + main.dart</code></p>
+      </header>
+      <p class="chapter__intro" data-reveal>آخر جزء بيربط كل حاجة ببعض: إزاي بنتأكد إن البيانات سليمة قبل ما تتخزن، وإزاي الثيم الموحد بيخلي التطبيق كله شكله واحد.</p>
+<figure class="shot" data-reveal>
+  <div class="shot__frame">
+    <div class="shot__notch"></div>
+    <img src="assets/hussein-ui.png" alt="لقطة شاشة حسين من التطبيق مع تعليمات" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="shot__cap">لقطة حقيقية من التطبيق متعلّم عليها: كل مربع ملوّن بيربط جزء من الشاشة بالكود اللي بيعمله.</figcaption>
+</figure>
+<div class="stack stack--code">
+<div class="code" data-reveal>
+  <div class="code__head">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__path">دالة الحفظ مع التحقق</span>
+    <button class="code__copy" type="button" aria-label="نسخ الكود">نسخ</button>
+  </div>
+  <div class="code__scroll"><pre dir="ltr"><code><span class="k">void</span> saveContact() {
+  <span class="k">final</span> name = nameController.text.trim();
+
+  <span class="c">// Simple validation: the name must not be empty.</span>
+  <span class="k">if</span> (name.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      <span class="k">const</span> SnackBar(content: Text(<span class="s">&#x27;Please enter a name&#x27;</span>)),
+    );
+    <span class="k">return</span>;
+  }
+
+  <span class="k">final</span> contact = Contact(
+    name: name,
+    phone: phoneController.text.trim(),
+    email: emailController.text.trim(),
+    address: addressController.text.trim(),
+  );
+
+  <span class="k">final</span> provider = context.read&lt;ContactProvider&gt;();
+  <span class="k">if</span> (isEditing) {
+    provider.updateContact(widget.index!, contact);
+  } <span class="k">else</span> {
+    provider.addContact(contact);
+  }
+  Navigator.pop(context);
+}</code></pre></div>
+</div>
+<div class="code" data-reveal>
+  <div class="code__head">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__path">الثيم من lib/main.dart</span>
+    <button class="code__copy" type="button" aria-label="نسخ الكود">نسخ</button>
+  </div>
+  <div class="code__scroll"><pre dir="ltr"><code>theme: ThemeData(
+  colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+  <span class="c">// Small touch: a solid teal app bar with white text.</span>
+  appBarTheme: <span class="k">const</span> AppBarTheme(
+    backgroundColor: Colors.teal,
+    foregroundColor: Colors.white,
+  ),
+),</code></pre></div>
+</div>
+</div>
+<div class="stack stack--cards">
+<article class="card card--what" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">⚙️</span>
+    <h3>الكود ده بيعمل إيه؟</h3>
+    <span class="card__tag">الوظيفة</span>
+  </header>
+  <div class="card__body"><ul><li>القاعدة الوحيدة عندنا: الاسم مش ممكن يسيبه فاضي. لو فاضي، بنعرض SnackBar مكتوب فيه Please enter a name وبنوقف الحفظ خالص.</li><li>التحقق بيحصل قبل ما نكلم الـ Provider أصلًا، يعني مستحيل بيانات ناقصة توصل لـ Hive.</li><li>trim() بتمسح المسافات الزيادة من أول وآخر النص، عشان حد ما يعمل جهة اتصال اسمها مسافات فاضية.</li><li>خانة التليفون بتفتح كيبورد أرقام، وخانة الإيميل كيبورد فيها @، تفاصيل صغيرة بتسهل على المستخدم جدًا.</li><li>الثيم كله متعرف في مكان واحد في main.dart: اللون الأساسي Teal. عشان كده الزراير والدواير والـ AppBar كلهم طالعين بنفس الروح.</li><li>كل الودجتس اللي استخدمناها direction-aware، يعني لو موبايل المستخدم عربي، التطبيق بيقلب RTL لوحده من غير كود زيادة.</li><li>للتشغيل على أي جهاز: flutter pub get وبعدين flutter run، وكله هيشتغل زي ما شرحنا بالظبط.</li></ul></div>
+</article>
+<article class="card card--line" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔬</span>
+    <h3>سطر بسطر في أهم الأسطر</h3>
+    <span class="card__tag">سطر بسطر</span>
+  </header>
+  <div class="card__body"><table class="lines"><tbody><tr><td class="lc"><code>final name = nameController.text.trim()</code></td><td>أول خطوة في الحفظ: ناخد النص من الكنترولر ونشيل المسافات الفاضية من الطرفين. كل خانة بتعدي على نفس الفلتر.</td></tr><tr><td class="lc"><code>if (name.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(...); return; }</code></td><td>قاعدة التحقق الوحيدة: الاسم إجباري. لو فاضي، بنعرض SnackBar تحت يقول Please enter a name ونقفل الدالة بـ return. مفيش حفظ من غير اسم، خالص.</td></tr><tr><td class="lc"><code>final contact = Contact(name: name, phone: ..., email: ..., address: ...)</code></td><td>لو التحقق عدى، بنبني جهة الاتصال الجديدة من النصوص المفلترة. نفس الكلاس اللي سيد شرحه في شاشة 2.</td></tr><tr><td class="lc"><code>if (isEditing) { provider.updateContact(...) } else { provider.addContact(...) }</code></td><td>نقطة القرار: لو في وضع تعديل ننده updateContact بالـ index، لو إضافة ننده addContact. الشاشة واحدة والسلوك بيتقرر هنا.</td></tr><tr><td class="lc"><code>Navigator.pop(context)</code></td><td>بعد الحفظ الناجح، بنرجع للشاشة اللي فتحتنا. لو كنا جايين من التفاصيل نرجعلها، ولو من الرئيسية نرجعلها، والقايمة بتكون اتحدثت لوحدها.</td></tr><tr><td class="lc"><code>colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal)</code></td><td>الثيم كله بيتولد من لون واحد: Teal. فلاتر بيحسب درجاته ويطبقها على الزراير والدواير والعناصر كلها، فالتطبيق كله طالع بروح واحدة.</td></tr><tr><td class="lc"><code>appBarTheme: const AppBarTheme(backgroundColor: Colors.teal, foregroundColor: Colors.white)</code></td><td>لمسة يدوية صغيرة فوق الثيم: شريط علوي أخضر تيل ثابت بكتابة بيضا في كل الشاشات، من غير ما نعيد السطر ده في كل شاشة.</td></tr></tbody></table></div>
+</article>
+<article class="card card--why" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">💡</span>
+    <h3>ليه بالشكل ده؟</h3>
+    <span class="card__tag">ليه كده</span>
+  </header>
+  <div class="card__body"><ul><li>ليه التحقق قبل الـ Provider مش جواه؟ عشان البيانات الوحشة متتحركش من مكانها أصلًا. كل ما التحقق يبقى أقرب للمدخل، كل ما باقي النظام يبقى أأمن.</li><li>ليه قاعدة واحدة بس (الاسم)؟ عشان المطلوب بساطة تامة. التليفون والإيميل والعنوان اختياريين، والاسم هو الشيء الوحيد اللي من غيره جهة الاتصال مالهاش معنى.</li><li>ليه الثيم في مكان واحد؟ عشان لو عايز تغير شكل التطبيق كله، تغير سطرين في main.dart بدل ما تمشي على 5 شاشات. مصدر واحد للستايل زي ما في مصدر واحد للبيانات.</li></ul></div>
+</article>
+<article class="card card--links" data-reveal>
+  <header class="card__head">
+    <span class="card__icon">🔗</span>
+    <h3>مرتبط بإيه في المشروع؟</h3>
+    <span class="card__tag">الروابط</span>
+  </header>
+  <div class="card__body"><ul><li>دالة saveContact دي جوه شاشة رقيه (شاشة 6)، والكنترولرز اللي بتقرا منهم شرحناهم هناك.</li><li>الثيم ده معمول في main.dart اللي مصطفى شرحه في شاشة 1.</li><li>بعد الحفظ، الدوال اللي بتتنده هي بتاعة ملك وصديق (شاشات 3 و 4)، والنتيجة بتظهر في شاشات اسماعيل وروضه (5 و 7).</li></ul></div>
+</article>
+</div>
+<figure class="quote" data-reveal>
+  <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+  <blockquote class="quote__text" dir="ltr">&ldquo;He who has a why to live can bear almost any how.&rdquo;</blockquote>
+  <figcaption>Friedrich Nietzsche</figcaption>
+</figure>
+<nav class="pager" aria-label="التنقل بين الشاشات">
+      <a class="pager__link pager__link--prev" href="#ch7"><span class="pager__arrow">←</span><span class="pager__label">الشاشة اللي قبلها</span></a>
+      <a class="pager__link pager__link--next" href="#team"><span class="pager__label">كل الفريق</span><span class="pager__arrow">↑</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+    </div>
+  </section>
+
+  <!-- ============================ OUTRO =========================== -->
+  <footer class="outro" id="end">
+    <div class="outro__bg" aria-hidden="true"><span class="outro__glow"></span></div>
+    <div class="wrap outro__inner">
+      <p class="eyebrow reveal"><span class="eyebrow__dot eyebrow__dot--lime"></span>END OF THE LINE</p>
+      <h2 class="display outro__title reveal">
+        جرّب التطبيق.<br><span class="serif">الشرح كله هنا.</span>
+      </h2>
+      <p class="outro__sub reveal">
+        <code dir="ltr">flutter pub get</code> وبعدها <code dir="ltr">flutter run</code> — وكله هيشتغل زي ما شرحنا بالظبط.
+      </p>
+      <div class="outro__cta reveal">
+        <a class="btn btn--primary" href="#ch1">
+          ابدأ من الشاشة الأولى
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn" href="#top">لفوق تاني ↑</a>
+        <a class="btn btn--outline" href="contact-app-simulator.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 3h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14 21 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Go try it
+        </a>
+      </div>
+
+      <div class="outro__names reveal">
+        <span>مصطفى</span><i>·</i><span>سيد</span><i>·</i><span>ملك</span><i>·</i><span>صديق</span><i>·</i>
+        <span>اسماعيل</span><i>·</i><span>رقيه</span><i>·</i><span>روضه</span><i>·</i><span>حسين</span>
+      </div>
+      <p class="outro__meta reveal">مشروع Mobile Computing — Flutter + Hive + Provider</p>
+    </div>
+  </footer>
+
+</main>
+
+<nav class="railnav" id="railnav" aria-label="التنقل بين الشاشات"></nav>
+
+<button class="totop" id="totop" type="button" aria-label="ارجع لفوق">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" id="lightbox-close" type="button" aria-label="قفل">✕</button>
+  <img id="lightbox-img" alt="">
+</div>
+
+<script src="libs/gsap.min.js"></script>
+<script src="libs/ScrollTrigger.min.js"></script>
+<script src="libs/lenis.min.js"></script>
+<script src="js/site.js"></script>
+<script type="module" src="js/phone.js"></script>
+</body>
+</html>

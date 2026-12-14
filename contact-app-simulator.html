@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#009688">
+<title>Contact Management</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --teal: #009688;
+    --primary: #006a60;
+    --mint: #6ff7e8;
+    --mint-soft: #a9efe4;
+    --on-mint: #00201c;
+    --surface: #fafdfb;
+    --card: #ffffff;
+    --on-surface: #191c1b;
+    --on-variant: #3f4947;
+    --outline: #6f7977;
+    --line: #e2eae8;
+    --red: #f44336;
+    --shadow: 0 1px 2px rgba(0,0,0,.10), 0 1px 3px 1px rgba(0,0,0,.06);
+    --ease: cubic-bezier(.2,0,0,1);
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--on-surface);
+    background: radial-gradient(1200px 780px at 50% 0%, #eef5f3 0%, #e2ebe8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button { font: inherit; color: inherit; touch-action: manipulation; }
+
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    width: 100%;
+    padding: 24px;
+  }
+
+  /* ---------- phone frame ---------- */
+
+  .device {
+    position: relative;
+    flex: 0 0 auto;
+    width: 390px;
+    height: min(820px, calc(100vh - 48px));
+    height: min(820px, calc(100dvh - 48px));
+    padding: 10px;
+    background: #151a19;
+    border-radius: 46px;
+    box-shadow: 0 30px 70px rgba(11,38,34,.26), 0 6px 18px rgba(11,38,34,.14);
+  }
+
+  .app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 37px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  /* ---------- screens and page transitions ---------- */
+
+  .screens {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    transition: transform .3s var(--ease), opacity .3s var(--ease);
+    will-change: transform;
+  }
+
+  .screen.behind {
+    transform: translateX(-14%);
+    pointer-events: none;
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    transition: opacity .3s var(--ease);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .screen.behind .scrim { opacity: .10; }
+
+  /* ---------- app bar ---------- */
+
+  .appbar {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px 0 16px;
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .appbar.has-back { padding-left: 4px; }
+
+  .appbar h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: .1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+
+  .icon.sm { width: 18px; height: 18px; }
+  .icon.up { transform: rotate(180deg); }
+
+  .iconbtn {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s;
+  }
+
+  .iconbtn:hover { background: rgba(0,0,0,.06); }
+  .iconbtn:active { background: rgba(0,0,0,.12); }
+  .appbar .iconbtn:hover { background: rgba(255,255,255,.16); }
+  .appbar .iconbtn:active { background: rgba(255,255,255,.26); }
+  .iconbtn.danger { color: var(--red); }
+  .iconbtn.danger:hover { background: rgba(244,67,54,.12); }
+  .iconbtn:focus-visible { outline: 2px solid rgba(255,255,255,.8); outline-offset: -4px; }
+
+  .body {
+    position: relative;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ---------- home list ---------- */
+
+  .list { padding: 8px; }
+
+  .card {
+    margin: 4px 0;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .tile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 72px;
+    padding: 12px 4px 12px 16px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s;
+  }
+
+  .tile:hover { background: rgba(0,150,136,.05); }
+  .tile:active { background: rgba(0,150,136,.10); }
+
+  .avatar {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--mint-soft);
+    color: #00332e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .tile-main { flex: 1 1 auto; min-width: 0; }
+
+  .tile-title,
+  .tile-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tile-title { font-size: 16px; line-height: 24px; }
+
+  .tile-sub {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--on-variant);
+    min-height: 20px;
+  }
+
+  .tile-actions {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding-right: 4px;
+    color: var(--on-variant);
+  }
+
+  .empty {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--on-variant);
+  }
+
+  .fab {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 6;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: var(--mint);
+    color: var(--on-mint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.18);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .16s var(--ease), box-shadow .16s;
+  }
+
+  .fab:hover { box-shadow: 0 6px 14px rgba(0,0,0,.26), 0 1px 3px rgba(0,0,0,.18); }
+  .fab:active { transform: scale(.94); }
+
+  /* ---------- add / edit form ---------- */
+
+  .form { padding: 16px; }
+
+  .field { position: relative; margin-bottom: 16px; }
+
+  .field input {
+    width: 100%;
+    height: 56px;
+    padding: 0 16px 0 48px;
+    border: 1px solid var(--outline);
+    border-radius: 4px;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    color: var(--on-surface);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+
+  .field input:focus {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .field .lead {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--outline);
+    pointer-events: none;
+    transition: color .15s;
+    z-index: 2;
+  }
+
+  .field label {
+    position: absolute;
+    left: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 4px;
+    background: var(--surface);
+    color: var(--outline);
+    font-size: 16px;
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 2;
+    transition: top .15s var(--ease), font-size .15s var(--ease), left .15s var(--ease), color .15s;
+  }
+
+  .field.has-value label,
+  .field:focus-within label {
+    top: 0;
+    left: 8px;
+    font-size: 12px;
+    color: var(--on-variant);
+  }
+
+  .field:focus-within label,
+  .field:focus-within .lead { color: var(--primary); }
+
+  /* ---------- buttons ---------- */
+
+  .btn {
+    height: 48px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 1px 2px rgba(0,0,0,.14);
+    transition: filter .15s, transform .1s, box-shadow .15s;
+  }
+
+  .btn:hover { filter: brightness(1.07); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  .btn:active { transform: scale(.98); }
+  .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  .btn.block { width: 100%; margin-top: 8px; }
+  .btn.danger { background: var(--red); }
+  .btn.danger:focus-visible { outline-color: var(--red); }
+
+  /* ---------- details ---------- */
+
+  .details {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .avatar.lg {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    font-size: 32px;
+  }
+
+  .d-name {
+    margin: 16px 0 0;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+    text-align: center;
+    word-break: break-word;
+  }
+
+  .details .card { margin-top: 24px; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .row-icon { flex: 0 0 auto; color: var(--on-variant); }
+
+  .row-t { font-size: 16px; line-height: 24px; }
+
+  .row-s {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--on-variant);
+    word-break: break-word;
+  }
+
+  .divider { height: 1px; background: var(--line); }
+
+  .muted { color: var(--outline); }
+
+  .btnrow { display: flex; gap: 16px; margin-top: 24px; }
+  .btnrow .btn { flex: 1 1 0; min-width: 0; padding: 0 12px; }
+
+  /* ---------- snackbar ---------- */
+
+  .snackbar {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 30;
+    padding: 14px 16px;
+    border-radius: 4px;
+    background: #322f35;
+    color: #f5eff7;
+    font-size: 14px;
+    line-height: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.24);
+    opacity: 0;
+    transform: translateY(140%);
+    pointer-events: none;
+    transition: transform .26s var(--ease), opacity .2s;
+  }
+
+  .snackbar.show { opacity: 1; transform: translateY(0); }
+
+  /* ---------- learning panel ---------- */
+
+  .panel {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    width: 356px;
+    max-height: min(820px, calc(100vh - 48px));
+    max-height: min(820px, calc(100dvh - 48px));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #0f211f;
+    color: #d8e9e5;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(11,38,34,.24), 0 2px 8px rgba(11,38,34,.16);
+    transition: width .25s var(--ease);
+  }
+
+  .panel-head {
+    flex: 0 0 auto;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px 0 16px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .panel.collapsed .panel-head { border-bottom-color: transparent; }
+
+  .panel-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #9fd8cd;
+    white-space: nowrap;
+  }
+
+  .panel-count { font-size: 11.5px; color: #7fa8a1; white-space: nowrap; }
+
+  .panel-head .iconbtn { color: #bcd8d2; width: 34px; height: 34px; }
+  .panel-head .iconbtn:hover { background: rgba(255,255,255,.10); }
+
+  .ghost {
+    flex: 0 0 auto;
+    border: 1px solid rgba(255,255,255,.18);
+    background: transparent;
+    color: #cfe6e1;
+    border-radius: 999px;
+    font-size: 11.5px;
+    line-height: 1;
+    padding: 6px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s;
+  }
+
+  .ghost:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.3); }
+
+  .panel.collapsed { max-height: 56px; }
+
+  .panel.collapsed .panel-body { display: none; }
+
+  .panel-tools {
+    display: flex;
+    gap: 8px;
+    padding: 12px 12px 0;
+  }
+
+  .panel-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .log {
+    list-style: none;
+    margin: 0;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .entry {
+    padding: 10px 12px 11px;
+    background: #132b28;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 12px;
+  }
+
+  .entry.fresh {
+    border-color: rgba(111,247,232,.42);
+    box-shadow: 0 0 0 1px rgba(111,247,232,.10);
+  }
+
+  .entry-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .method {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--on-mint);
+    background: var(--mint);
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+
+  .trigger { font-size: 11px; color: #8fb5ae; }
+
+  .line {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #a9c8c1;
+    word-break: break-word;
+  }
+
+  .line .k { color: #eaf7f4; }
+  .line .v { color: #a9c8c1; }
+  .line .arrow { color: #5f8a83; }
+
+  .obj {
+    margin: 3px 0 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #a9c8c1;
+  }
+
+  .obj-head { color: #eaf7f4; }
+  .obj-row { padding-left: 14px; word-break: break-word; }
+  .obj-k { color: #7fd8c9; }
+
+  .snap {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255,255,255,.12);
+  }
+
+  .snap-label {
+    margin-bottom: 5px;
+    font-size: 10.5px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #7fa8a1;
+  }
+
+  .snap-row {
+    display: flex;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #d8e9e5;
+  }
+
+  .snap-idx { min-width: 12px; text-align: right; color: #6ff7e8; }
+  .snap-empty { font-size: 11px; color: #8fb5ae; }
+
+  /* ---------- phone ---------- */
+
+  @media (max-width: 899px) {
+    body {
+      display: block;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .stage { display: block; padding: 0; }
+
+    .device {
+      width: 100%;
+      height: auto;
+      padding: 0;
+      background: transparent;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .app {
+      height: calc(100vh - 40px);
+      height: calc(100dvh - 40px);
+      border-radius: 0;
+    }
+
+    .panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      width: auto;
+      height: 40px;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -8px 24px rgba(0,0,0,.26);
+    }
+
+    .panel:not(.collapsed) { height: 62vh; height: 62dvh; }
+
+    .panel-head { height: 40px; padding: 0 4px 0 14px; }
+    .panel-head .iconbtn { width: 32px; height: 32px; }
+
+    .log { padding: 10px 12px 20px; }
+  }
+
+  @media (min-width: 900px) and (max-width: 1080px) {
+    .stage { gap: 20px; padding: 16px; }
+    .panel { width: 320px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .screen, .snackbar, .panel, .btn, .fab { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="device">
+    <div class="app">
+      <div class="screens" id="stack"></div>
+      <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="What just happened">
+    <div class="panel-head" id="panelHead">
+      <span class="panel-title">Under the hood</span>
+      <span class="panel-count" id="stepCount">0 steps</span>
+      <button class="iconbtn" id="toggleBtn" type="button" aria-label="Collapse panel" aria-expanded="true"></button>
+    </div>
+    <div class="panel-body">
+      <div class="panel-tools">
+        <button class="ghost" id="resetBtn" type="button">Reset data</button>
+        <button class="ghost" id="clearBtn" type="button">Clear log</button>
+      </div>
+      <ol class="log" id="log"></ol>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- icons (Material paths, inlined so the file works offline) ---------- */
+
+  var ICONS = {
+    add: "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",
+    edit: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
+    del: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z",
+    save: "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z",
+    person: "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z",
+    phone: "M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z",
+    mail: "M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z",
+    pin: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z",
+    back: "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",
+    chevron: "M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z",
+    clear: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+  };
+
+  function icon(name, extra) {
+    return '<svg class="icon' + (extra ? " " + extra : "") + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[name] + '"/></svg>';
+  }
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  /* ---------- seeded data ---------- */
+
+  var SEED = [
+    { name: "Ahmed Samir", phone: "+20 100 234 5678", email: "ahmed.samir@example.com", address: "12 El Haram St, Giza" },
+    { name: "Nour Hassan", phone: "+20 111 908 4421", email: "nour.hassan@example.com", address: "8 Makram Ebeid, Nasr City, Cairo" }
+  ];
+
+  function seedCopy() {
+    return SEED.map(function (c) { return { name: c.name, phone: c.phone, email: c.email, address: c.address }; });
+  }
+
+  /* ---------- the Hive box, in memory ----------
+     values keeps insertion order, exactly like Box.values.
+     add appends and returns a key, putAt and deleteAt work by index. */
+
+  var box = {
+    values: seedCopy(),
+    add: function (contact) {
+      this.values.push(contact);
+      return this.values.length - 1;
+    },
+    putAt: function (index, contact) {
+      this.values[index] = contact;
+    },
+    deleteAt: function (index) {
+      return this.values.splice(index, 1)[0];
+    }
+  };
+
+  /* ---------- the learning log ---------- */
+
+  var logEntries = [];
+  var logEl = document.getElementById("log");
+  var stepCount = document.getElementById("stepCount");
+
+  function addLog(entry) {
+    logEntries.unshift(entry);
+    if (logEntries.length > 12) logEntries.length = 12;
+    renderLog();
+  }
+
+  function snapHTML(list) {
+    if (!list.length) return '<div class="snap-empty">empty list</div>';
+    return list.map(function (c, i) {
+      return '<div class="snap-row"><span class="snap-idx">' + i + "</span><span>" + esc(c.name) + "</span></div>";
+    }).join("");
+  }
+
+  function renderLog() {
+    logEl.innerHTML = logEntries.map(function (e, i) {
+      var lines = e.lines.map(function (l) {
+        if (l.obj) {
+          var c = l.obj;
+          return '<div class="obj"><div class="obj-head">Contact(</div>' +
+            '<div class="obj-row"><span class="obj-k">name:</span> "' + esc(c.name) + '",</div>' +
+            '<div class="obj-row"><span class="obj-k">phone:</span> "' + esc(c.phone) + '",</div>' +
+            '<div class="obj-row"><span class="obj-k">email:</span> "' + esc(c.email) + '",</div>' +
+            '<div class="obj-row"><span class="obj-k">address:</span> "' + esc(c.address) + '",</div>' +
+            '<div class="obj-head">)</div></div>';
+        }
+        return '<div class="line"><span class="k">' + esc(l.k) + "</span>" +
+          (l.v ? ' <span class="arrow">→</span> <span class="v">' + esc(l.v) + "</span>" : "") + "</div>";
+      }).join("");
+      return '<li class="entry' + (i === 0 ? " fresh" : "") + '">' +
+        '<div class="entry-head"><span class="method">' + esc(e.method) + "</span>" +
+        (e.trigger ? '<span class="trigger">' + esc(e.trigger) + "</span>" : "") +
+        "</div><div>" + lines + "</div>" +
+        '<div class="snap"><div class="snap-label">list after refresh</div>' + snapHTML(e.snapshot) + "</div></li>";
+    }).join("");
+    stepCount.textContent = logEntries.length + (logEntries.length === 1 ? " step" : " steps");
+  }
+
+  /* ---------- ContactProvider, the same methods as the Dart class ---------- */
+
+  var provider = {
+    contacts: [],
+
+    // GET
+    getContacts: function (trigger) {
+      this.contacts = box.values.slice();
+      addLog({
+        method: "getContacts",
+        trigger: trigger || "",
+        lines: [
+          { k: "box.values.toList()", v: "List<Contact>, " + this.contacts.length + " item(s)" },
+          { k: "notifyListeners()", v: "the screens watching this provider rebuild" }
+        ],
+        snapshot: this.contacts
+      });
+      notify();
+    },
+
+    // ADD
+    addContact: function (contact, trigger) {
+      var key = box.add(contact);
+      this.contacts = box.values.slice();
+      addLog({
+        method: "addContact",
+        trigger: trigger || "",
+        lines: [
+          { obj: contact },
+          { k: "await box.add(contact)", v: "stored at key " + key + ", box now holds " + box.values.length },
+          { k: "getContacts()", v: "notifyListeners()" }
+        ],
+        snapshot: this.contacts
+      });
+      notify();
+    },
+
+    // UPDATE
+    updateContact: function (index, contact, trigger) {
+      box.putAt(index, contact);
+      this.contacts = box.values.slice();
+      addLog({
+        method: "updateContact",
+        trigger: trigger || "",
+        lines: [
+          { k: "index", v: String(index) },
+          { obj: contact },
+          { k: "await box.putAt(index, contact)", v: "replaced the entry at index " + index },
+          { k: "getContacts()", v: "notifyListeners()" }
+        ],
+        snapshot: this.contacts
+      });
+      notify();
+    },
+
+    // DELETE
+    deleteContact: function (index, trigger) {
+      var removed = box.deleteAt(index);
+      this.contacts = box.values.slice();
+      addLog({
+        method: "deleteContact",
+        trigger: trigger || "",
+        lines: [
+          { k: "index", v: String(index) },
+          { k: "await box.deleteAt(index)", v: "removed " + (removed ? '"' + removed.name + '"' : "nothing") },
+          { k: "getContacts()", v: "notifyListeners()" },
+          { k: "note", v: "contacts after this index shift up one place" }
+        ],
+        snapshot: this.contacts
+      });
+      notify();
+    }
+  };
+
+  /* ---------- views ---------- */
+
+  function avatarHTML(name, cls) {
+    var letter = name ? name.charAt(0).toUpperCase() : "?";
+    return '<div class="avatar' + (cls ? " " + cls : "") + '">' + esc(letter) + "</div>";
+  }
+
+  function tileHTML(contact, index) {
+    var sub = contact.phone ? '<div class="tile-sub">' + esc(contact.phone) + "</div>" : '<div class="tile-sub"></div>';
+    return '<div class="card"><div class="tile" data-act="open" data-index="' + index + '">' +
+      avatarHTML(contact.name) +
+      '<div class="tile-main"><div class="tile-title">' + esc(contact.name) + "</div>" + sub + "</div>" +
+      '<div class="tile-actions">' +
+      '<button class="iconbtn" type="button" data-act="edit" data-index="' + index + '" aria-label="Edit ' + esc(contact.name) + '">' + icon("edit") + "</button>" +
+      '<button class="iconbtn danger" type="button" data-act="delete" data-index="' + index + '" aria-label="Delete ' + esc(contact.name) + '">' + icon("del") + "</button>" +
+      "</div></div></div>";
+  }
+
+  function homeHTML() {
+    var list = provider.contacts;
+    var body = list.length === 0
+      ? '<div class="empty">No contacts yet. Tap + to add one.</div>'
+      : '<div class="list">' + list.map(tileHTML).join("") + "</div>";
+    return '<div class="appbar"><h1>Contacts</h1></div>' +
+      '<div class="body">' + body + "</div>" +
+      '<button class="fab" type="button" data-act="add" aria-label="Add contact">' + icon("add") + "</button>" +
+      '<div class="scrim"></div>';
+  }
+
+  function fieldHTML(id, label, iconName, type, value, extra) {
+    return '<div class="field' + (value ? " has-value" : "") + '">' +
+      '<span class="lead">' + icon(iconName) + "</span>" +
+      '<input id="' + id + '" type="' + type + '" value="' + esc(value) + '" autocomplete="off" spellcheck="false" ' + (extra || "") + ">" +
+      '<label for="' + id + '">' + label + "</label></div>";
+  }
+
+  function formHTML(params) {
+    var editing = !!params.contact;
+    var c = params.contact || { name: "", phone: "", email: "", address: "" };
+    return '<div class="appbar has-back">' +
+      '<button class="iconbtn" type="button" data-act="back" aria-label="Back">' + icon("back") + "</button>" +
+      "<h1>" + (editing ? "Edit Contact" : "Add Contact") + "</h1></div>" +
+      '<div class="body"><div class="form">' +
+      fieldHTML("f-name", "Name", "person", "text", c.name) +
+      fieldHTML("f-phone", "Phone", "phone", "tel", c.phone, 'inputmode="tel"') +
+      fieldHTML("f-email", "Email", "mail", "email", c.email, 'inputmode="email"') +
+      fieldHTML("f-address", "Address", "pin", "text", c.address) +
+      '<button class="btn block" type="button" data-act="save">' + icon("save", "sm") + "<span>Save</span></button>" +
+      "</div></div>" +
+      '<div class="scrim"></div>';
+  }
+
+  function detailsHTML(index) {
+    var list = provider.contacts;
+    // Same safety check as the real screen: nothing to show if the contact is gone.
+    if (index >= list.length) return '<div class="scrim"></div>';
+
+    var c = list[index];
+    function value(text) {
+      return text && text.trim() ? esc(text) : '<span class="muted">Not set</span>';
+    }
+    function row(iconName, label, text) {
+      return '<div class="row"><span class="row-icon">' + icon(iconName) + "</span>" +
+        '<div><div class="row-t">' + label + '</div><div class="row-s">' + value(text) + "</div></div></div>";
+    }
+
+    return '<div class="appbar has-back">' +
+      '<button class="iconbtn" type="button" data-act="back" aria-label="Back">' + icon("back") + "</button>" +
+      "<h1>Contact Details</h1></div>" +
+      '<div class="body"><div class="details">' +
+      avatarHTML(c.name, "lg") +
+      '<div class="d-name">' + esc(c.name) + "</div>" +
+      '<div class="card">' +
+      row("phone", "Phone", c.phone) + '<div class="divider"></div>' +
+      row("mail", "Email", c.email) + '<div class="divider"></div>' +
+      row("pin", "Address", c.address) +
+      "</div>" +
+      '<div class="btnrow">' +
+      '<button class="btn" type="button" data-act="edit-here">' + icon("edit", "sm") + "<span>Edit</span></button>" +
+      '<button class="btn danger" type="button" data-act="delete-here">' + icon("del", "sm") + "<span>Delete</span></button>" +
+      "</div></div></div>" +
+      '<div class="scrim"></div>';
+  }
+
+  function viewHTML(entry) {
+    if (entry.name === "details") return detailsHTML(entry.params.index);
+    if (entry.name === "form") return formHTML(entry.params);
+    return homeHTML();
+  }
+
+  /* ---------- navigation, like Navigator.push and Navigator.pop ---------- */
+
+  var stackEl = document.getElementById("stack");
+  var stack = [];
+
+  function updateLayers() {
+    stack.forEach(function (entry, i) {
+      var isTop = i === stack.length - 1;
+      entry.el.classList.toggle("behind", !isTop);
+    });
+  }
+
+  function mount(name, params) {
+    var entry = { name: name, params: params || {} };
+    entry.el = document.createElement("div");
+    entry.el.className = "screen";
+    entry.el.innerHTML = viewHTML(entry);
+    entry.el.addEventListener("click", onScreenClick);
+    entry.el.addEventListener("input", onScreenInput);
+    entry.el.addEventListener("keydown", onScreenKey);
+    return entry;
+  }
+
+  function push(name, params) {
+    hideSnack();
+    var entry = mount(name, params);
+    stack.push(entry);
+    stackEl.appendChild(entry.el);
+    entry.el.style.transform = "translateX(100%)";
+    void entry.el.offsetWidth;
+    entry.el.style.transform = "";
+    updateLayers();
+  }
+
+  function pop() {
+    if (stack.length < 2) return;
+    hideSnack();
+    var entry = stack.pop();
+    entry.el.classList.remove("behind");
+    entry.el.style.pointerEvents = "none";
+    entry.el.style.transform = "translateX(100%)";
+    entry.el.style.opacity = ".7";
+    updateLayers();
+    window.setTimeout(function () {
+      if (entry.el.parentNode) entry.el.parentNode.removeChild(entry.el);
+    }, 320);
+  }
+
+  function notify() {
+    stack.forEach(function (entry) {
+      if (entry.name === "home" || entry.name === "details") refresh(entry);
+    });
+  }
+
+  function refresh(entry) {
+    var body = entry.el.querySelector(".body");
+    var top = body ? body.scrollTop : 0;
+    entry.el.innerHTML = viewHTML(entry);
+    var next = entry.el.querySelector(".body");
+    if (next) next.scrollTop = top;
+  }
+
+  /* ---------- snackbar ---------- */
+
+  var snackEl = document.getElementById("snackbar");
+  var snackTimer = null;
+
+  function hideSnack() {
+    window.clearTimeout(snackTimer);
+    snackEl.classList.remove("show");
+  }
+
+  function showSnack(text) {
+    snackEl.textContent = text;
+    snackEl.classList.add("show");
+    window.clearTimeout(snackTimer);
+    snackTimer = window.setTimeout(function () {
+      snackEl.classList.remove("show");
+    }, 4000);
+  }
+
+  /* ---------- actions ---------- */
+
+  function save(entry) {
+    var nameInput = entry.el.querySelector("#f-name");
+    var name = nameInput.value.trim();
+
+    if (!name) {
+      showSnack("Please enter a name");
+      nameInput.focus();
+      return;
+    }
+
+    var contact = {
+      name: name,
+      phone: entry.el.querySelector("#f-phone").value.trim(),
+      email: entry.el.querySelector("#f-email").value.trim(),
+      address: entry.el.querySelector("#f-address").value.trim()
+    };
+
+    if (entry.params.contact) {
+      provider.updateContact(entry.params.index, contact, "Save on Edit Contact");
+    } else {
+      provider.addContact(contact, "Save on Add Contact");
+    }
+    pop();
+  }
+
+  function onScreenClick(event) {
+    var target = event.target.closest("[data-act]");
+    if (!target) return;
+    var act = target.getAttribute("data-act");
+    var index = target.getAttribute("data-index");
+    index = index === null ? null : Number(index);
+    var entry = null;
+    for (var i = 0; i < stack.length; i++) {
+      if (stack[i].el === event.currentTarget) entry = stack[i];
+    }
+    if (!entry) return;
+
+    if (act === "add") {
+      push("form", {});
+    } else if (act === "open") {
+      push("details", { index: index });
+    } else if (act === "edit") {
+      push("form", { index: index, contact: provider.contacts[index] });
+    } else if (act === "delete") {
+      provider.deleteContact(index, "Delete icon on row " + index);
+    } else if (act === "back") {
+      pop();
+    } else if (act === "save") {
+      save(entry);
+    } else if (act === "edit-here") {
+      push("form", { index: entry.params.index, contact: provider.contacts[entry.params.index] });
+    } else if (act === "delete-here") {
+      // The real screen pops first, then deletes, so the list can shrink safely.
+      var gone = entry.params.index;
+      pop();
+      provider.deleteContact(gone, "Delete on Contact Details");
+    }
+  }
+
+  function onScreenInput(event) {
+    var input = event.target;
+    if (!input || input.tagName !== "INPUT") return;
+    var field = input.closest(".field");
+    if (field) field.classList.toggle("has-value", input.value.length > 0);
+  }
+
+  function onScreenKey(event) {
+    if (event.key !== "Enter") return;
+    var top = stack[stack.length - 1];
+    if (top && top.name === "form") {
+      event.preventDefault();
+      save(top);
+    }
+  }
+
+  /* ---------- panel ---------- */
+
+  var panel = document.getElementById("panel");
+  var panelHead = document.getElementById("panelHead");
+  var toggleBtn = document.getElementById("toggleBtn");
+  var clearBtn = document.getElementById("clearBtn");
+  var resetBtn = document.getElementById("resetBtn");
+
+  function setPanel(open) {
+    panel.classList.toggle("collapsed", !open);
+    toggleBtn.innerHTML = icon("chevron", open ? "" : "up");
+    toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    toggleBtn.setAttribute("aria-label", open ? "Collapse panel" : "Expand panel");
+  }
+
+  // One handler for the whole bar: the chevron and the empty head area toggle,
+  // the two text buttons keep their own jobs.
+  panelHead.addEventListener("click", function (event) {
+    var button = event.target.closest ? event.target.closest("button") : null;
+    if (button && button !== toggleBtn) return;
+    setPanel(panel.classList.contains("collapsed"));
+  });
+
+  clearBtn.addEventListener("click", function () {
+    logEntries.length = 0;
+    renderLog();
+  });
+
+  resetBtn.addEventListener("click", function () {
+    box.values = seedCopy();
+    provider.getContacts("Reset data");
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && stack.length > 1) pop();
+  });
+
+  /* ---------- start ---------- */
+
+  provider.getContacts("App start");
+  push("home");
+  setPanel(window.innerWidth >= 900);
+})();
+</script>
+</body>
+</html>

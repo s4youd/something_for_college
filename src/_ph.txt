@@ -1,0 +1,22 @@
+var PHASES = [
+    {
+      label: 'PHASE 01 — UNCOLLECTED',
+      title: 'كل جزء لوحده',
+      sub: 'شاشة، بطارية، بورد، كاميرا.. كل واحد في اتجاه.'
+    },
+    {
+      label: 'PHASE 02 — ASSEMBLING',
+      title: 'بيتجمعوا في جهاز واحد',
+      sub: '8 أجزاء بتقرب من بعض، وكل جزء بيلاقي مكانه بالظبط.'
+    },
+    {
+      label: 'PHASE 03 — COLLECTED',
+      title: 'التطبيق شغال',
+      sub: 'الواجهة بتقرا من Hive، والـ Provider بيحدّثها لحظة بلحظة.'
+    },
+    {
+      label: 'PHASE 04 — UNCOLLECTED AGAIN',
+      title: 'وكل شاشة بتتحل لوحدها',
+      sub: 'بنفكّه تاني عشان تشوف كل جزء، وكل سطر كود وراه.'
+    }
+  ];

@@ -1,0 +1,32 @@
+135|  var caption = document.getElementById('hero-caption');
+136|  var phaseEl = document.getElementById('hero-phase');
+137|  var capTitle = document.getElementById('hero-caption-title');
+138|  var capSub = document.getElementById('hero-caption-sub');
+139|  var hudScroll = document.getElementById('hud-scroll');
+140|  var stepEls = Array.prototype.slice.call(document.querySelectorAll('.hud__step'));
+141|
+142|  var PHASES = [
+143|    {
+144|      label: 'PHASE 01 — UNCOLLECTED',
+145|      title: 'كل جزء لوحده',
+146|      sub: 'شاشة، بطارية، بورد، كاميرا.. كل واحد في اتجاه.'
+147|    },
+148|    {
+149|      label: 'PHASE 02 — ASSEMBLING',
+150|      title: 'بيتجمعوا في جهاز واحد',
+151|      sub: '8 أجزاء بتقرب من بعض، وكل جزء بيلاقي مكانه بالظبط.'
+152|    },
+153|    {
+154|      label: 'PHASE 03 — COLLECTED',
+155|      title: 'التطبيق شغال',
+156|      sub: 'الواجهة بتقرا من Hive، والـ Provider بيحدّثها لحظة بلحظة.'
+157|    },
+158|    {
+159|      label: 'PHASE 04 — UNCOLLECTED AGAIN',
+160|      title: 'وكل شاشة بتتحل لوحدها',
+161|      sub: 'بنفكّه تاني عشان تشوف كل جزء، وكل سطر كود وراه.'
+162|    }
+163|  ];
+164|  var currentPhase = -1;
+165|  var hudDone = -1;
+166|

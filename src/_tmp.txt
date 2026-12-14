@@ -1,0 +1,40 @@
+141|          <span class="stat__label">باكدجات</span>
+142|          <span class="stat__hint">provider · hive · hive_flutter</span>
+143|        </div>
+144|        <div class="stat reveal">
+145|          <span class="stat__num" data-count-to="4" data-pad="2">04</span>
+146|          <span class="stat__label">حقول لكل جهة اتصال</span>
+147|          <span class="stat__hint">name · phone · email · address</span>
+148|        </div>
+149|        <div class="stat reveal">
+150|          <span class="stat__num" data-count-to="20" data-pad="2">20</span>
+151|          <span class="stat__label">سطر أدابتر بإيدينا</span>
+152|          <span class="stat__hint">من غير أي code generation</span>
+153|        </div>
+154|      </div>
+155|
+156|      <div class="stackline reveal" aria-hidden="true">
+157|        <span>flutter</span><i>+</i><span>hive</span><i>+</i><span>provider</span><i>=</i><span class="stackline__out">contact management</span>
+158|      </div>
+159|    </div>
+160|  </section>
+161|
+162|  <!-- =========================== MARQUEE =========================== -->
+163|  <div class="marquee" aria-hidden="true">
+164|    <div class="marquee__row">
+165|      <div class="marquee__track">
+166|        <span>مصطفى</span><b>✦</b><span>سيد</span><b>✦</b><span>ملك</span><b>✦</b><span>صديق</span><b>✦</b>
+167|        <span>اسماعيل</span><b>✦</b><span>رقيه</span><b>✦</b><span>روضه</span><b>✦</b><span>حسين</span><b>✦</b>
+168|        <span>مصطفى</span><b>✦</b><span>سيد</span><b>✦</b><span>ملك</span><b>✦</b><span>صديق</span><b>✦</b>
+169|        <span>اسماعيل</span><b>✦</b><span>رقيه</span><b>✦</b><span>روضه</span><b>✦</b><span>حسين</span><b>✦</b>
+170|        <span>مصطفى</span><b>✦</b><span>سيد</span><b>✦</b><span>ملك</span><b>✦</b><span>صديق</span><b>✦</b>
+171|        <span>اسماعيل</span><b>✦</b><span>رقيه</span><b>✦</b><span>روضه</span><b>✦</b><span>حسين</span><b>✦</b>
+172|      </div>
+173|    </div>
+174|    <div class="marquee__row marquee__row--rev">
+175|      <div class="marquee__track">
+176|        <span>Flutter</span><b>✳</b><span>Hive</span><b>✳</b><span>Provider</span><b>✳</b><span>Dart</span><b>✳</b>
+177|        <span>Flutter</span><b>✳</b><span>Hive</span><b>✳</b><span>Provider</span><b>✳</b><span>Dart</span><b>✳</b>
+178|        <span>Flutter</span><b>✳</b><span>Hive</span><b>✳</b><span>Provider</span><b>✳</b><span>Dart</span><b>✳</b>
+179|        <span>Flutter</span><b>✳</b><span>Hive</span><b>✳</b><span>Provider</span><b>✳</b><span>Dart</span><b>✳</b>
+180|      </div>
